@@ -1,0 +1,13 @@
+# Changelog
+
+Changes in this public-source distribution are documented here. The upstream ClubShell history and the private club's release history are not reproduced.
+
+## v0.1.0-preview — initial source preview
+
+- Import the EZHUB development snapshot (Windows client 1.1.7 candidate) into a repository with a separate history.
+- Include kiosk web UI, administration web UI, Windows agent, backend, tests and development assets.
+- Replace production endpoints and publisher anchors with non-routable examples and sample public keys.
+- Add MIT attribution, public development guidance, contribution and security policies, and graduation-project documentation.
+- Establish a roadmap for reproducible self-hosting and recovery.
+
+**Limitations:** source-only prerelease; no production credentials, signed Windows installers, or guaranteed deployment compatibility. Windows build and real-device acceptance are not yet validated. See the README for safety boundaries.

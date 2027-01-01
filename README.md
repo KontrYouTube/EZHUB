@@ -33,6 +33,10 @@ This is an early public source preview of a development snapshot (Windows client
 
 See [local development](docs/OPEN_SOURCE_DEVELOPMENT.md). Public source uses example infrastructure identifiers only; configure your own environment. The initial source preview has not been validated as a complete self-hosted Windows installer, and production deployment, release signing and installation are not configured.
 
+## Development roadmap
+
+See the [EZHUB roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). The inherited ClubShell roadmap is historical reference, not EZHUB's delivery status.
+
 ## Graduation project
 
 See [academic objectives and evaluation plan](docs/DIPLOMA.md).
