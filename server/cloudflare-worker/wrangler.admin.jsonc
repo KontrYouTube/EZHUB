@@ -1,0 +1,36 @@
+{
+  // Deploy only with explicit approval after local/isolated staging acceptance.
+  // The admin and device surfaces must bind to the SAME migrated D1 database.
+  "name": "clubshell-private-v2-staging-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SURFACE": "admin",
+    "MODE": "production",
+    "DEVICE_HOST": "device.example.invalid",
+    "ADMIN_HOST": "admin.example.invalid",
+    "ADMIN_ORIGIN": "https://admin.example.invalid",
+    "CLUB_ID": "00000000-0000-0000-0000-000000000000",
+    "ACCESS_ISSUER": "https://replace-your-team.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": ""
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "clubshell-private-v2-staging",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations-production"
+  }],
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "DeviceHub", "script_name": "clubshell-private-v2-staging-device" }, { "name": "AUTH_CRYPTO", "class_name": "AuthCrypto", "script_name": "clubshell-private-v2-staging-device" }]
+  },
+  "assets": {
+    "directory": "../../artifacts/cloudflare-admin",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Automatic retention is opt-in via UPDATE_RETENTION_ENABLED=1 on admin only.
+  "triggers": { "crons": ["17 * * * *"] },
+  "observability": { "enabled": false }
+}

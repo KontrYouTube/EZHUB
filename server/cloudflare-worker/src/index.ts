@@ -1,0 +1,15 @@
+import { createRouter } from './router';
+import { handleAuth, requireOperator } from './auth';
+import { handleDevice } from './device';
+import { handleClub } from './club';
+import { handleDownloads } from './downloads';
+import { handleHomeStats } from './home-usage';
+import { handleUpdates, maintainReleaseStorage } from './updates';
+import { handleUpdatePlans } from './update-plans';
+import { handleSupportChat, maintainSupportChat } from './support-chat';
+import type { Env } from './env';
+export { DeviceHub } from './device-hub';
+export { AuthCrypto } from './auth';
+export type { Env } from './env';
+const handler = createRouter([handleAuth,handleDevice,handleClub,handleDownloads,handleHomeStats,handleUpdates,handleUpdatePlans,handleSupportChat],{authorizeOperator:requireOperator});
+export default { fetch:handler, scheduled: async (_event: ScheduledController, env: Env) => { await Promise.all([maintainReleaseStorage(env),maintainSupportChat(env)]); } };

@@ -1,0 +1,27 @@
+{
+  "name": "@clubshell/cloudflare-worker",
+  "version": "1.0.35",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "dryrun:device": "wrangler deploy --dry-run --config wrangler.jsonc --outdir .wrangler/dry-device",
+    "dryrun:admin": "wrangler deploy --dry-run --config wrangler.admin.jsonc --outdir .wrangler/dry-admin",
+    "dev:device": "wrangler dev --config wrangler.jsonc --ip 127.0.0.1 --port 8787 --var MODE:local --persist-to .wrangler/local-state",
+    "dev:admin": "wrangler dev --config wrangler.admin.jsonc --ip 127.0.0.1 --port 8788 --var MODE:local --persist-to .wrangler/local-state"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "typescript": "5.5.4",
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0"
+  }
+}

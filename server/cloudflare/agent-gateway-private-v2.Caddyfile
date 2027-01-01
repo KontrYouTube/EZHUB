@@ -1,0 +1,18 @@
+# Device-only gateway for the existing localhost/HTTPS Tailscale pilot. Validate and replace only during controlled rollout.
+{
+  admin off
+  auto_https off
+}
+:8080 {
+  @health path /health
+  handle @health {
+    reverse_proxy server:8080
+  }
+  @device path /ws/agent /api/v1/agents/* /api/v1/auth/* /api/v1/games /api/v1/games/* /api/v1/users/* /api/v1/sessions /api/v1/sessions/* /api/v1/pcs/* /api/v1/support/call-admin /api/v1/media/* /api/v1/trailers/* /api/v1/anticheat/report /api/v1/downloads/requests /api/v1/downloads/requests/*
+  handle @device {
+    reverse_proxy server:8080
+  }
+  handle {
+    respond 403
+  }
+}

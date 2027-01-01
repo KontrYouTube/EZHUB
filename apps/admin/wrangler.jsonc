@@ -1,0 +1,10 @@
+{
+  // Static admin UI only. All API requests go directly to the existing ASP.NET
+  // server through the named HTTPS Tunnel. No separate authentication/backend.
+  "name": "clubshell-private-admin",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../artifacts/cloudflare-admin"
+  }
+}

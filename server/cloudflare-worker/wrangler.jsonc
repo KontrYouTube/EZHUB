@@ -1,0 +1,26 @@
+{
+  // Local/staging only: do not deploy unchanged. Set the actual D1 ID, staging hostnames/club ID
+  // and secret bindings before any explicitly approved cloud deployment.
+  "name": "clubshell-private-v2-staging-device",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SURFACE": "device",
+    "MODE": "production",
+    "DEVICE_HOST": "device.example.invalid",
+    "ADMIN_HOST": "admin.example.invalid",
+    "ADMIN_ORIGIN": "https://admin.example.invalid",
+    "CLUB_ID": "00000000-0000-0000-0000-000000000000"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "clubshell-private-v2-staging",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations-production"
+  }],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "DeviceHub" }, { "name": "AUTH_CRYPTO", "class_name": "AuthCrypto" }] },
+  "migrations": [{ "tag": "v1-sqlite", "new_sqlite_classes": ["DeviceHub", "AuthCrypto"] }],
+  "observability": { "enabled": false }
+}

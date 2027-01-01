@@ -1,0 +1,7 @@
+# Clean Windows: ClubShell 1.1.3
+
+Fresh Windows Sandbox MSI installation succeeded, but the Shell could not start because it imports VCRUNTIME140.dll and VCRUNTIME140_1.dll, absent on a clean Windows image. Installing the signed Microsoft Visual C++ redistributable in the disposable guest restored startup: its log reported shell and window guard initialized. WebView2 was already present.
+
+Combined MSI stages the Microsoft-signed app-local pair from the installed licensed Visual Studio C++ Build Tools redist directory into the protected Shell installation directory. Dynamic CRT remains unchanged. Run tools/scripts/Stage-ShellVCRuntime.ps1 -Destination <existing build staging directory>, and pass -p:VCRuntimeDir=<staging folder> to WiX (defaults to ShellBundleDir). Standard CI and package.ps1 stage these files. Rebuild the package with supported updated Visual Studio redistribution files when servicing runtime vulnerabilities. Use no third-party DLL downloads or System32 copies. This targets the combined MSI; legacy standalone Shell bundles/updates retain their prerequisite handling.
+
+Packaging-only CI verifies the exact previous 799-test candidate and original four payloads, then the two new signed Microsoft DLLs and all six embedded hashes. Do not sign/roll out until a fresh Windows Sandbox without central VC redist verifies startup with the app-local files. Secure UAC remains a separate acceptance step: default Windows Sandbox has UAC disabled and cannot demonstrate the normal protected consent screen.

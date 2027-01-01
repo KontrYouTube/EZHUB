@@ -1,0 +1,9 @@
+# Managed Desktop applications (private club)
+
+On the first Agent start after install/upgrade, ClubShell creates the Common Desktop subfolder **Приложения** using Windows Known Folder resolution. Its normal location is `C:\Users\Public\Desktop\Приложения` (the Explorer display may be localized). A Windows administrator can open it using `shell:Common Desktop`. Users see its folder icon on their desktop, but ordinary Windows users have read/execute only. SYSTEM and Windows Administrators have full control.
+
+Add shortcuts from the **Windows administrator account**, not from a player account or the admin-mode ClubShell overlay (which does not elevate Windows). Create or copy direct `.lnk` shortcut files to this managed folder. The target must be a local installed executable protected against guest modification/deletion and allowed by the current club process policy. In **Игры → Приложения**, use the refresh button or reopen the page; eligible shortcuts appear without adding individual catalogue entries. If a normal installer shortcut includes target arguments, the managed link contributes only its executable path; the original arguments are discarded. ClubShell supplies fixed browser private-window arguments and known app arguments itself.
+
+There is no support for scripting interpreters, system utilities, scripts, UNC/network targets, relative/PIDL-only links, links requesting elevation, reparse points, or guest-writable executable locations. The current global process policy still applies. Guest-editable links in the player's personal Desktop folder still require an explicit allowed executable and cannot supply arguments.
+
+The Agent does not modify the Common Desktop parent ACL, existing folders, or files. It refuses redirected or unprotected parents. If a pre-existing folder is unprotected, the Windows administrator must review the location and contents before making it an administrator-managed folder; Agent does not take it over.

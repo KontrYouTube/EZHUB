@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "pcId": null,
+  "pcName": null,
+  "zone": null,
+  "server": {
+    "baseUrl": "https://club.example.uz/api/v1",
+    "wsUrl": "wss://club.example.uz/ws/agent",
+    "clubApiKey": "",
+    "timeoutSec": 15,
+    "tlsPinSha256": [],
+    "retry": { "maxAttempts": 5, "baseDelayMs": 500, "maxDelayMs": 15000 },
+    "circuitBreaker": { "failures": 5, "openSec": 30 },
+    "clockSkewToleranceSec": 300
+  },
+  "ipc": {
+    "pipeName": "clubshell-agent",
+    "maxMessageBytes": 4194304,
+    "heartbeatIntervalSec": 5,
+    "missedHeartbeatsBeforeKill": 3,
+    "maxConnections": 4,
+    "requestsPerSecond": 50,
+    "shellTokenPath": "secure\\shell.token"
+  },
+  "shell": {
+    "exePath": "C:\\Program Files\\ClubShell\\Shell\\clubshell-shell.exe",
+    "kioskUser": {
+      "name": "player",
+      "createIfMissing": true,
+      "removeFromPrivilegedGroups": false,
+      "rotatePasswordOnStart": true,
+      "passwordRotationDays": 7,
+      "folderRedirect": { "enabled": true, "root": null, "clearOnReset": true },
+      "resetProfileOnLogout": false,
+      "resetMode": "auto",
+      "preserveOnReset": null
+    },
+    "readiness": { "enabled": true, "timeoutSec": 180 },
+    "watchdogIntervalMs": 2000,
+    "restartDelayMs": 1500,
+    "maxRestartsPerMinute": 5,
+    "launchTimeoutSec": 30,
+    "safeModeExplorer": false,
+    "safeModeRetrySec": 60
+  },
+  "session": {
+    "privateClub": true,
+    "warningMinutes": [],
+    "heartbeatSec": 30,
+    "graceSec": 60,
+    "autoLockOnIdleSec": 0,
+    "persistIntervalSec": 5,
+    "cleanupPaths": [],
+    "cleanSteamLoginUsers": false
+  },
+  "offline": {
+    "privateClub": true,
+    "enabled": true,
+    "allowNewSessions": false,
+    "maxOfflineMinutes": 240,
+    "maxQueue": 10000,
+    "storePath": "cache\\offline.db",
+    "userCacheTtlHours": 168
+  },
+  "games": {
+    "libraryRoots": ["D:\\Games", "G:\\Games", "H:\\Games"],
+    "scanIntervalSec": 900,
+    "launchTimeoutSec": 90,
+    "killGraceSec": 10,
+    "accountPool": { "enabled": false, "leaseTtlSec": 14400, "releaseOnExit": true, "allowPasswordOnCommandLine": false },
+    "cloudSave": { "enabled": false, "root": "cache\\saves", "maxMb": 512 },
+    "playerSettings": { "enabled": true, "root": "cache\\player-settings", "maxMb": 8, "uploadIntervalSec": 300, "flushWaitSec": 90, "outboxMaxAgeHours": 24 },
+    "playerSaves": { "mode": "auto", "attachTimeoutSec": 60, "detachTimeoutSec": 120 },
+    "registryDefaults": [],
+    "browser": { "incognito": true, "verifyIntervalSec": 300 },
+    "launchers": {
+      "steam": { "exePath": "C:\\Program Files (x86)\\Steam\\steam.exe" },
+      "epic": { "exePath": "C:\\Program Files (x86)\\Epic Games\\Launcher\\Portal\\Binaries\\Win32\\EpicGamesLauncher.exe" },
+      "battleNet": { "exePath": "C:\\Program Files (x86)\\Battle.net\\Battle.net Launcher.exe" },
+      "riot": { "exePath": "C:\\Riot Games\\Riot Client\\RiotClientServices.exe" },
+      "ea": { "exePath": "C:\\Program Files\\Electronic Arts\\EA Desktop\\EA Desktop\\EADesktop.exe" },
+      "ubisoft": { "exePath": "C:\\Program Files (x86)\\Ubisoft\\Ubisoft Game Launcher\\UbisoftConnect.exe" }
+    }
+  },
+  "storage": {
+    "gamesShare": {
+      "enabled": false,
+      "uncPath": "\\\\nas01\\games",
+      "driveLetter": "G",
+      "credentialsRef": "secure\\share.cred",
+      "mountRetries": 3,
+      "iscsi": null
+    },
+    "mediaCache": {
+      "enabled": true,
+      "videos": false,
+      "maxMb": 4096
+    }
+  },
+  "updates": {
+    "privateReleaseStagingEnabled": false,
+    "enabled": false,
+    "channel": "stable",
+    "checkIntervalSec": 3600,
+    "autoInstall": false,
+    "applyWindow": { "from": "04:00", "to": "07:00" },
+    "publicKeyPath": "C:\\Program Files\\ClubShell\\Agent\\update-public.pem",
+    "downloadDir": "cache\\updates"
+  },
+  "telemetry": {
+    "enabled": true,
+    "metricsIntervalSec": 5,
+    "uploadIntervalSec": 60,
+    "hardwareRescanSec": 3600
+  },
+  "anticheat": {
+    "checkIntervalSec": 30,
+    "requireSecureBoot": false,
+    "requireTpm": false,
+    "requireHvci": false,
+    "reportViolations": true
+  },
+  "remoteAdmin": {
+    "allowScreenCapture": false,
+    "allowRemoteInput": false,
+    "captureFps": 5,
+    "captureQuality": 60,
+    "showIndicator": true
+  },
+  "power": {
+    "wolEnabled": true,
+    "shutdownGraceSec": 20,
+    "allowShellReboot": true
+  },
+  "logging": {
+    "level": "Information",
+    "directory": "logs",
+    "retainDays": 14,
+    "maxFileMb": 20,
+    "eventLog": true
+  }
+}

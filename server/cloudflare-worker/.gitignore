@@ -1,0 +1,10 @@
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+node_modules/
+wrangler.stage-*.jsonc
+wrangler.prod-*.jsonc
+
+.sandbox-state/
+ready.txt

@@ -1,0 +1,116 @@
+/* Common Shadcn-inspired presentation: existing kiosk controls and security behavior are unchanged. */
+:root[data-ezhub-appearance='dark'] {
+  --ez-border: 46 46 46;
+  --ez-muted: 38 38 38;
+  --ez-ring: 163 163 163;
+}
+:root[data-ezhub-appearance='light'] {
+  --ez-border: 230 230 230;
+  --ez-muted: 245 245 245;
+  --ez-ring: 115 115 115;
+}
+:root[data-ezhub-appearance] {
+  --hairline: rgb(var(--ez-border));
+  --hairline-hover: rgb(var(--c-text) / .24);
+  --sheen: none;
+  --shadow-lift: 0 12px 28px -18px rgb(0 0 0 / .32);
+  --shadow-float: 0 20px 56px -24px rgb(0 0 0 / .42);
+  --shadow-glow: inset 0 0 0 2px rgb(var(--ez-ring));
+  --shadow-glow-inset: inset 0 0 0 2px rgb(var(--ez-ring));
+  --glow-accent: none;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+}
+html[data-window='main'][data-ezhub-appearance] .glass,
+html[data-window='main'][data-ezhub-appearance] .glass-strong {
+  border-color: rgb(var(--ez-border));
+  background-image: none;
+}
+html[data-window='main'][data-ezhub-appearance] .hud-focus::after,
+html[data-window='main'][data-ezhub-appearance] .hud-brackets::before,
+html[data-window='main'][data-ezhub-appearance] .hud-brackets::after {
+  display: none;
+}
+html[data-window='main'][data-ezhub-appearance] .focus-ring:focus-visible,
+html[data-window='main'][data-ezhub-appearance] .focus-ring[data-focused='true'] {
+  box-shadow: inset 0 0 0 2px rgb(var(--ez-ring));
+}
+html[data-window='main'][data-ezhub-appearance] .cut-corners {
+  clip-path: none !important;
+  border-radius: 9px !important;
+  background: rgb(var(--c-primary));
+  color: rgb(var(--c-on-primary));
+}
+html[data-window='main'][data-ezhub-appearance] .cut-corners:hover {
+  background: rgb(var(--c-primary-hover));
+}
+html[data-window='main'][data-ezhub-appearance] .hud-label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.ez-shell-header {
+  border-bottom: 1px solid rgb(var(--ez-border)) !important;
+  background: rgb(var(--c-surface)) !important;
+}
+.ez-nav-tabs {
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid rgb(var(--ez-border));
+  border-radius: 10px;
+  background: rgb(var(--ez-muted) / .6);
+}
+.ez-nav-selection {
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--ez-border));
+  box-shadow: 0 1px 3px rgb(0 0 0 / .12);
+}
+.ez-appearance-switch {
+  border: 1px solid rgb(var(--ez-border));
+  border-radius: 9px;
+}
+.ez-auth-card {
+  background: rgb(var(--c-surface)) !important;
+  border: 1px solid rgb(var(--ez-border)) !important;
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+}
+.ez-dialog {
+  border-radius: 14px;
+  background: rgb(var(--c-surface)) !important;
+}
+.ez-launch-card {
+  min-height: 12rem;
+  border-radius: 14px;
+  transition: transform 180ms var(--ease-out), border-color 180ms, background-color 180ms, box-shadow 180ms;
+}
+.ez-launch-card:not(:disabled):hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--c-muted) / .65);
+  box-shadow: var(--shadow-lift);
+}
+.ez-launch-card:not(:disabled):active { transform: translateY(0) scale(.985); }
+.ez-launch-action { opacity: .9; }
+.ez-update-banner { animation: ezhub-enter 200ms var(--ease-out) both; }
+.ez-launch-card:disabled { transform: none; }
+.ez-launch-grid > [role='listitem'], .ez-card-stack > div > * {
+  animation: ezhub-enter 240ms var(--ease-out) both;
+}
+.ez-launch-grid > [role='listitem']:nth-child(2),
+.ez-card-stack > div:nth-child(2) > * { animation-delay: 35ms; }
+.ez-launch-grid > [role='listitem']:nth-child(3),
+.ez-card-stack > div:nth-child(3) > * { animation-delay: 70ms; }
+.ez-launch-grid > [role='listitem']:nth-child(4) { animation-delay: 105ms; }
+.ez-launch-grid > [role='listitem']:nth-child(n+5) { animation-delay: 140ms; }
+@keyframes ezhub-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-launch-card:not(:disabled):hover, .ez-launch-card:not(:disabled):active { transform: none; }
+  .ez-launch-grid > [role='listitem'], .ez-card-stack > div > * { animation: none !important; }
+}
+:root[data-animations='false'] .ez-launch-card:not(:disabled):hover,
+:root[data-animations='false'] .ez-launch-card:not(:disabled):active { transform: none; }
+:root[data-animations='false'] .ez-launch-grid > [role='listitem'],
+:root[data-animations='false'] .ez-card-stack > div > * { animation: none !important; }

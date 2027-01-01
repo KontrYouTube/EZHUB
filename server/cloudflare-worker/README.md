@@ -1,0 +1,62 @@
+# ClubShell Private: порт API в Cloudflare Workers / D1
+
+**Не является опубликованным рабочим сервером.** Этот вариант — совместимый порт центрального API для пяти ПК, а не второй интерфейс или независимый демонстрационный launcher. Старый сервер, БД, launcher, панель, Tailscale и Cloudflare production Workers не меняются. Ни устройство ASUS, ни домашний ноутбук не являются постоянно работающим сервером в этой архитектуре.
+
+## Топология
+
+- Новый staging Worker **device**: только путь существующих подписанных устройств, WSS `clubshell.v1`, HMAC + RS256; не размещает административные маршруты. Отдельный HTTPS workers.dev hostname не требует покупки домена.
+- Новый staging Worker **admin**: существующий интерфейс, тот же admin account, Cloudflare Access + существующий Google Identity Provider. Access JWT проверяется криптографически, с точными issuer и AUD. Даже действительный Google/Access вход не заменяет внутреннюю авторизацию ClubShell; локальный режим предназначен только loopback HTTP и никогда не включается при размещении.
+- Оба используют одну D1 SQLite БД. Приватные, непубличные SQLite Durable Objects `DeviceHub` (WSS, команды, подтверждения, epoch) и `AuthCrypto` (тяжёлый криптографический код) принадлежат device Worker; admin подключается к тем же экземплярам через binding.
+- Отдельные staging имена не совпадают с production `admin` и `device`. По умолчанию шаблоны используют недействительные hostnames, D1 ID из нулей и пустой Access AUD. Они не предназначены для прямого deploy.
+
+## Бесплатные лимиты и эксплуатация
+
+Worker Free — 100 000 запросов/сутки, 10 ms CPU на HTTP вызов (по этой причине тяжёлая PBKDF2 210 000 итераций вынесена в AuthCrypto DO), 128 MB памяти. DO Free SQLite: 100 000 запросов/сутки и 13 000 GB-s/сутки. Используется hibernation WebSocket API, не постоянно работающий timer; входящие WS сообщения учитываются с коэффициентом для billing. D1 Free: 5 миллионов чтений и 100 000 записанных строк в сутки, по 500 MB на БД, 5 GB на аккаунт. Пять ПК с 30-секундным heartbeat дают 14 400 вызовов в сутки до других операций; индексированные записи и удаление записей тоже используют квоту. Нельзя обещать постоянную доступность, пока не проведён измеренный полный день с пятью агентами и не оценены скачки нагрузки. Исчерпание Free лимита приводит к отклонению запросов, а не требованию включить оплату. Текущий Cloudflare аккаунт/тариф не меняется.
+
+Путь с Cloudflare Containers требует Workers Paid; Google Cloud E2-micro лишь в отдельных US регионах бесплатен в рамках лимитов, внешний IPv4 ~$0.005/час, ограниченный outbound и необходимость billing account. Этими путями без согласия на финансирование не пользуемся.
+
+## Локальная проверка (не требует аккаунта Cloudflare)
+
+Из `server/cloudflare-worker` на Node 22.19+:
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run dryrun:device
+npm run dryrun:admin
+```
+Перед dryrun admin нужна актуальная статическая сборка существующей панели (см. `../cloudflare/README.md` и `apps/admin/vite.cloudflare.config.ts` от корня репозитория). Допускается только синтетический HTTPS URL, например `https://admin.example.com/api/v1` для локальной упаковки, без исходящих запросов на этот адрес. Vite production build для реального staging должен использовать **точный URL staging admin API** (same-origin).
+
+Интеграционный тест запускает Miniflare/workerd с двумя локальными Worker, общей D1 и DO, виртуальными секретами, отдельной in-memory базой. Проверяются границы host/Access, исходная PBKDF2, учётки ez1–ez5/admin, регистрация агента и подписи, параллельная авторизация admin, запрет чужого токена и отдельные тесты логики загрузок. Это проверка симулятора, не тест Cloudflare Free CPU и не проверка физических EZ1—EZ5. Не публикуйте тестовые ключи.
+
+## Условия перед развёртыванием
+
+1. **Требуется предварительное согласование staging-ресурсов, никаких изменений production.** Подтвердить тариф Free, точный аккаунт Cloudflare, существующий Workers subdomain и доступность свободных D1/DO лимитов. Сохранить исходные Workers, версии и настройки Cloudflare Access; не изменять существующий Google IDP и не добавлять сторонних лиц.
+2. Определить точный staging device и admin URL в том же аккаунте; admin должен быть защищён отдельным Cloudflare Access приложением с существующим Google IDP и прежним allowlist. Получить его Application AUD и точный issuer `https://<team>.cloudflareaccess.com`; device URL не ставить за интерактивный Access. Cloudflare Access проверяется на каждом admin запросе и на статической панели; никаких токенов Cloudflare в Windows агенте.
+3. Требуется отдельная новая D1 БД staging. Настроить ОБА шаблона Wrangler на её реально выданный ID и на один CLUB_ID из старой базы, указать точные hostnames без схемы и ADMIN_ORIGIN со схемой, ACCESS_AUDIENCE и ACCESS_ISSUER. Оставить MODE=production. Обе конфигурации должны использовать одну и ту же DB и DO namespace. Назначить секреты CLUB_KEY_HASH (SHA256 существующего ключа), JWT_PRIVATE_KEY/JWT_PUBLIC_KEY (сохранённые совместимые PEM), при необходимости OWNER_PIN_HASH (новая явная безопасная процедура и только на отдельно пустой базе). Не класть секреты в обычные vars, VITE_*, документацию, логи или Git. ACCESS_ALLOWED_EMAILS — обязательный секрет admin Worker: только точные уже разрешённые Google-адреса (через запятую). Без этого секрета, валидного issuer и audience admin API закрыт. Preview URL отключены у обоих Worker; точная проверка hostname дополнительно отвергает любые альтернативные адреса.
+4. Миграция выполняется **только с подтверждённой резервной копией**, отдельно от PostgreSQL production. D1 не импортирует PG dump напрямую. Создать staging schema из migrations, выгрузить разрешённые записи в типизированном, проверенном преобразователе (UUID/timestamptz→TEXT, boolean→INTEGER, JSONB→JSON TEXT, байты подписи→base64). Сохранить ID устройств, пользователей, имя клуба, password hashes режима PBKDF2, signing key и credential versions. Перевести refresh/user token semantics и сроки жизни после проверки совместимости исходных схем. Не переносить чужие персональные данные, commercial данные или протоколы, которые не нужны; не удалять их из старой БД. Запланировать окно обслуживания и остановить старые записи перед финальным экспортом. Не переносить старые активные команды/запросы скачивания как действующие; их надо безопасно завершить/отменить и переавторизоваться. Закрыть исходные сессии согласованно, активные токены не импортировать вслепую. Автоматический перенос и сравнение всех старых данных пока не подтверждены — это обязательный блокер production cutover.
+5. Убедиться, что подписанный API отвечает на original agent contract, WSS переподключается после остановки, регистрации/re-enrollment работают с реальным агентом 1.0.35, Cloudflare Access реально принимает Google вход, а неверные маршруты/credentials отвергнуты, без выдачи admin прав гостю. Проверить Chrome скачивания только в указанном гостевом контексте, вход admin/выход, локальное восстановление при недоступности сети, состояние устройства, отсутствие лимита времени, интерфейс без финансов. Проверить журнал событий и фактический запуск приложений на EZ5. Без браузерного контроля, скриншотов, клавиатурного логирования или произвольных удалённых команд.
+6. Выполнить сначала тестовое развёртывание device и admin с выделенным staging D1, не трогать старые Workers. После отдельного подтверждения, в оговорённое окно, переключить только EZ5 на staging. При ошибке вернуть его исходный сервер URL и не трогать EZ1–EZ4. После успешного пилота и измерения Free нагрузки провести отдельный production cutover. Никакой оплаты, доменов, новых OAuth приложений или публичных секретов без согласия.
+
+Ссылки:
+- [Worker Free quotas](https://developers.cloudflare.com/workers/platform/limits/)
+- [Durable Objects pricing and hibernation](https://developers.cloudflare.com/workers/platform/pricing/)
+- [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [limits](https://developers.cloudflare.com/d1/platform/limits/)
+- [D1 import/export limitation](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
+- [Cloudflare Access validate JWT](https://developers.cloudflare.com/cloudflare-one/identity/authorization-cookie/validating-json/)
+- [Google Cloud Free Tier](https://cloud.google.com/free/docs/free-cloud-features), [network pricing](https://cloud.google.com/vpc/network-pricing)
+
+
+### Безопасная процедура staging-only (шаблон, не исполнялась)
+
+Сначала убедиться, что Cloudflare-account принадлежит администратору и выбран Workers **Free**. Двойная проверка имени каждого целевого staging Worker и D1 обязательна: они должны быть новыми, не `admin` или `device` production. Нельзя копировать рабочие секреты и данные на первоначальный тест; первый canary только с синтетическими ключами, случайным CLUB_ID и тестовыми записями.
+
+* Доступ CLI: существующий Cloudflare API token с минимальными правами только нужного аккаунта (Workers Scripts Write; D1 Write для новой БД). Access приложение и Google Identity Provider остаются существующей отдельно подтверждённой конфигурацией. Токен передать через защищённое окружение `CLOUDFLARE_API_TOKEN` и `CLOUDFLARE_ACCOUNT_ID`. В Bash можно ввести через `read -rs CLOUDFLARE_API_TOKEN; export CLOUDFLARE_API_TOKEN`; **не печатать** переменные, не передавать токен аргументом команды, не использовать `set -x`. Не создавать новый API token без согласия.
+* Только после согласования: `npx wrangler d1 create clubshell-private-v2-staging` (проверить имя и ID новой БД). В обе копии конфигурации вписать один ID, выделенные staging hostnames, случайный тестовый CLUB_ID, точные Access issuer/AUD и MODE=production. `preview_urls:false` не менять. Для stage UI собрать assets с точным staging admin URL.
+* Проверить `npx wrangler d1 migrations list DB --config wrangler.jsonc --remote` и идентификатор именно staging, затем `npx wrangler d1 migrations apply DB --config wrangler.jsonc --remote` **только на пустой подтверждённой staging БД**.
+* Проверить `npm run dryrun:device && npm run dryrun:admin`. При отдельном разрешении временно разместить stage device через `npx wrangler deploy --config wrangler.jsonc`, затем stage admin через `npx wrangler deploy --config wrangler.admin.jsonc` (admin ссылается на staging device DO). Без секретов API не может аутентифицировать пользователей; admin fail-closed без email allowlist. Ни один production Worker не упоминается в командах.
+* Для device подготовить синтетический RSA-3072 key pair и SHA256 случайного enrolment key в защищённом локальном JSON вне Git. Для admin отдельный файл с ACCESS_ALLOWED_EMAILS (только разрешённые тестирующие администраторы) и при необходимости OWNER_PIN_HASH (только синтетическая staging и заранее выбранное начальное восстановление). Не давать admin Worker приватный JWT ключ, если не нужен. Чтобы конфигурация не требовала раскрытия значения, использовать `npx wrangler secret bulk /защищённый/путь/device.json --config wrangler.jsonc` и аналогично admin.json + `--config wrangler.admin.jsonc`. Секреты не печатать и не сохранять в shell history. Удаление локального временного файла по отдельной согласованной процедуре; не удалять исходные работающие секреты. В завершение `unset CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID` в текущем Bash.
+* Реальная проверка free canary: HTTP, WSS, ACL, Google Access, внутренний пароль, 5 синтетических клиентов на сутки, число D1 rows_read/rows_written, CPU exceeded/1102, DO GB-s, quota 429. Пока нет измерения, production URL остаётся прежним; ASUS не отключать как текущий сервер до согласованного cutover.
+
+### Home Test usage reports
+The private test admin UI exposes `GET /api/v1/admin/home-usage?days=7` (or 30/90), requiring admin authentication. The worker only accepts activity observations from a signed approved device's active non-admin session. The local test Agent reports catalog application IDs, safe titles and launch timestamps for explicitly launched apps in the WDAG diagnostic session; games use the existing heartbeat. The worker counts observed launches and confirmed running time between observations, capped at a 15-second interval. Unknown offline time, very short launches between observations and activity before the update are not fabricated. Duration may include background app time and overlapping programs. Daily statistics store no username, executable path, browser data or window text; transient dedupe keys are scoped to the active PC/session. Production routes and the production Agent payload remain unchanged.

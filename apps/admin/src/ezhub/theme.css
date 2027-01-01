@@ -1,0 +1,248 @@
+/* Shadcn Dashboard semantic tokens, mapped to Tailwind 3 and the existing EZHUB controls. */
+html[data-ezhub-theme] {
+  --ez-background: 255 255 255;
+  --ez-foreground: 10 10 10;
+  --ez-card: 255 255 255;
+  --ez-muted: 245 245 245;
+  --ez-muted-foreground: 91 91 91;
+  --ez-border: 230 230 230;
+  --ez-sidebar: 250 250 250;
+  --ez-sidebar-accent: 240 240 240;
+  --ez-sidebar-accent-foreground: 23 23 23;
+  --ez-ring: 115 115 115;
+  --c-bg: var(--ez-background);
+  --c-surface: var(--ez-card);
+  --c-art: var(--ez-card);
+  --c-text: var(--ez-foreground);
+  --c-hi: var(--ez-foreground);
+  --c-soft: 64 64 64;
+  --c-dim: 82 82 82;
+  --c-muted: var(--ez-muted-foreground);
+  --c-artlabel: var(--ez-muted-foreground);
+  --c-primary: 23 23 23;
+  --c-on-primary: 255 255 255;
+  --c-accent: var(--c-primary);
+  --c-accent-hi: 64 64 64;
+  --c-on-accent: 255 255 255;
+  --c-danger: 185 40 55;
+  --c-danger-ink: 162 35 48;
+  --c-success: 18 119 80;
+  --c-warning: 152 84 12;
+  --radius: 0.625rem;
+  --chart-1: #404040;
+  --chart-2: #158069;
+  --chart-3: #a3a3a3;
+  --sheen: none;
+  --glass-blur: none;
+  --shadow-panel: none;
+  --shadow-float: 0 16px 36px -20px rgb(25 27 44 / .25);
+  --shadow-sheet: 0 18px 40px -22px rgb(25 27 44 / .34);
+  color-scheme: light;
+}
+html[data-ezhub-theme='dark'] {
+  --ez-background: 10 10 10;
+  --ez-foreground: 250 250 250;
+  --ez-card: 23 23 23;
+  --ez-muted: 38 38 38;
+  --ez-muted-foreground: 171 171 171;
+  --ez-border: 46 46 46;
+  --ez-sidebar: 23 23 23;
+  --ez-sidebar-accent: 38 38 38;
+  --ez-sidebar-accent-foreground: 250 250 250;
+  --ez-ring: 163 163 163;
+  --c-soft: 212 212 212;
+  --c-dim: 190 190 190;
+  --c-primary: 245 245 245;
+  --c-on-primary: 23 23 23;
+  --c-accent-hi: 255 255 255;
+  --c-on-accent: 23 23 23;
+  --c-danger: 251 125 139;
+  --c-danger-ink: 255 155 164;
+  --c-success: 93 221 162;
+  --c-warning: 247 189 108;
+  --chart-1: #fafafa;
+  --chart-2: #79d9c0;
+  --chart-3: #a3a3a3;
+  color-scheme: dark;
+}
+html[data-ezhub-theme] body, html[data-ezhub-theme] .font-display, html[data-ezhub-theme] .font-sans {
+  font-family: Verdana, Geneva, Arial, sans-serif;
+}
+html[data-ezhub-theme] :where(input, select, textarea) {
+  color-scheme: inherit;
+  cursor: auto;
+}
+html[data-ezhub-theme] :where(button, summary, [role='menuitem']) { cursor: pointer; }
+html[data-ezhub-theme] button:disabled { cursor: not-allowed; }
+html[data-ezhub-theme] :where(button, a, summary, select, input, textarea):focus-visible {
+  outline: 2px solid rgb(var(--ez-ring));
+  outline-offset: 2px;
+}
+html[data-ezhub-theme] :is(.glass-panel, .glass-kpi, .glass-side, .panel, .panel-solid, .glass-field, .sheet) {
+  background: rgb(var(--ez-card));
+  border-color: rgb(var(--ez-border));
+  box-shadow: none;
+  backdrop-filter: none;
+}
+html[data-ezhub-theme] .edge-top::before { display: none; }
+html[data-ezhub-theme] :is(.label, .label-sm) {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[data-ezhub-theme] .cn-button { min-height: 2rem; }
+html[data-ezhub-theme] .cn-table-row:hover { background-color: rgb(var(--ez-muted) / .55); }
+.ez-frame { background: rgb(var(--ez-background)); }
+.ez-inset { min-height: 100svh; background: rgb(var(--ez-background)); }
+.ez-sidebar [data-slot='sidebar-inner'] {
+  border: 1px solid rgb(var(--ez-border));
+  border-radius: .5rem;
+}
+.ez-sidebar [data-sidebar='menu-button'] { min-height: 2.5rem; }
+.ez-sidebar [data-sidebar='menu-button'][data-active='true'] {
+  background: rgb(var(--ez-sidebar-accent));
+  color: rgb(var(--ez-sidebar-accent-foreground));
+}
+.ez-sidebar [data-slot='sidebar-header'] { margin-right: 0; }
+.ez-sidebar[data-collapsible='icon'] { overflow: hidden; }
+[data-collapsible='icon'] [data-slot='sidebar-header'] { padding-inline: .42rem; }
+[data-collapsible='icon'] .ez-account-mark { width: 1.75rem; height: 1.75rem; }
+.ez-brand-mark, .ez-account-mark {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  flex: none;
+  border-radius: .5rem;
+  font-weight: 700;
+  font-size: .75rem;
+}
+.ez-brand-mark { background: rgb(var(--c-primary)); color: rgb(var(--c-on-primary)); }
+.ez-account-mark { background: rgb(var(--ez-sidebar-accent)); color: rgb(var(--ez-sidebar-accent-foreground)); }
+.ez-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3.75rem;
+  padding: .4rem clamp(.75rem, 2vw, 1.5rem);
+  border-bottom: 1px solid rgb(var(--ez-border));
+  background: rgb(var(--ez-card));
+  color: rgb(var(--ez-foreground));
+  font-size: .875rem;
+}
+.ez-toolbar-divider { height: 1.25rem; width: 1px; background: rgb(var(--ez-border)); }
+.ez-page { width: 100%; min-width: 0; max-width: 100rem; margin-inline: auto; padding: clamp(.875rem, 2vw, 1.75rem); }
+.ez-login {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 4rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgb(var(--c-primary) / .12), transparent 57%),
+    rgb(var(--ez-background));
+}
+@media (max-width: 767px) {
+  .ez-toolbar { gap: .4rem; }
+  .ez-toolbar > button { min-height: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-frame *, [data-slot='sheet-content'], [data-slot='sheet-overlay'] { transition-duration: 0.01ms !important; }
+}
+
+.ez-sidebar [data-sidebar='menu-button'][aria-current='page'], [data-mobile='true'] [aria-current='page'] {
+  background-color: rgb(var(--ez-sidebar-accent));
+  color: rgb(var(--ez-sidebar-accent-foreground));
+}
+html[data-ezhub-theme] :is(.ez-toolbar, [data-slot='sidebar-inner'], [data-slot='sheet-content'], [data-slot='dropdown-menu-content']) {
+  color: rgb(var(--ez-foreground));
+}
+html[data-ezhub-theme] [data-slot='sheet-content'][data-mobile='true'] {
+  background-color: rgb(var(--ez-sidebar));
+}
+html[data-ezhub-theme] [data-slot='table-row'] { border-color: rgb(var(--ez-border)); }
+html[data-ezhub-theme] [data-slot='table-cell']:not(.text-muted-foreground),
+html[data-ezhub-theme] .cn-button-variant-ghost {
+  color: rgb(var(--ez-foreground));
+}
+html[data-ezhub-theme] .cn-badge-variant-outline { border-color: rgb(var(--ez-border)); }
+html[data-ezhub-theme] .cn-badge-variant-outline:not([class*='text-']) { color: rgb(var(--ez-foreground)); }
+
+/* Short, non-blocking motion. Never replay on polling updates. */
+@keyframes ez-page-enter {
+  from { opacity: .65; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ez-card-enter {
+  from { opacity: .8; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ez-dialog-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ez-page { animation: ez-page-enter 210ms cubic-bezier(.2,.7,.2,1) backwards; }
+.ez-page [data-slot='card'], .ez-login > [data-slot='card'] {
+  animation: ez-card-enter 220ms cubic-bezier(.2,.7,.2,1) backwards;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+.ez-page [data-slot='card']:hover { box-shadow: 0 4px 16px -8px rgb(var(--ez-foreground) / .15); }
+.ez-sidebar [data-sidebar='menu-button'] {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.ez-sidebar [data-sidebar='menu-button'] svg { transition: transform 160ms ease; }
+.ez-sidebar [data-sidebar='menu-button']:hover svg { transform: translateX(2px); }
+.ez-frame .cn-button:not(:disabled):active { transform: scale(.98); }
+.ez-frame .cn-button { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
+html[data-ezhub-theme] .sheet[role='dialog'] { animation: ez-dialog-enter 200ms cubic-bezier(.2,.7,.2,1) both; }
+.ez-stats-card { gap: 1.25rem; }
+.ez-metric-switch { display: flex; gap: .25rem; flex-wrap: wrap; }
+.ez-chart-dot { width: .65rem; height: .65rem; border-radius: .2rem; background: var(--chart-2); }
+.ez-chart-meter { background: var(--chart-2); transition: width 320ms cubic-bezier(.2,.7,.2,1); }
+.ez-chart-ranking { align-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-ezhub-theme] :is(.ez-page,.ez-page *, .ez-login *, .sheet[role='dialog'],.scrim,.ez-frame *,[data-slot='sheet-content'],[data-slot='sheet-overlay'],[data-slot='dropdown-menu-content']) {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+  .ez-sidebar [data-sidebar='menu-button']:hover svg, .ez-frame .cn-button:not(:disabled):active { transform: none; }
+}
+/* Keep the account menu's anchor stable across polling and pointer movement. */
+.ez-account-trigger { flex-shrink: 0; }
+.ez-account-trigger > svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+[data-collapsible='icon'] .ez-account-trigger { width: 2rem; height: 2rem; padding: .125rem; justify-content: center; }
+html[data-ezhub-theme] [data-slot='dropdown-menu-content'] {
+  animation-duration: 120ms;
+  transition: opacity 120ms ease;
+  background: rgb(var(--ez-card));
+  border: 1px solid rgb(var(--ez-border));
+}
+/* EZHUB transient notifications — above drawers, without blocking the page. */
+.ez-toast-stack {
+  position: fixed; z-index: 10000; bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1rem, env(safe-area-inset-right));
+  display: flex; flex-direction: column; gap: .625rem; width: min(25rem, calc(100vw - 2rem)); pointer-events: none;
+}
+.ez-toast {
+  --toast-tone: var(--ez-muted-foreground); position: relative; display: flex; gap: .75rem; align-items: flex-start;
+  isolation: isolate; overflow: hidden; padding: .9rem 1rem 1rem; pointer-events: auto;
+  background: rgb(var(--ez-card)); color: rgb(var(--ez-foreground)); border: 1px solid rgb(var(--ez-border));
+  border-radius: .85rem; box-shadow: 0 12px 32px -12px rgb(0 0 0 / .33);
+  font-family: Verdana, Geneva, Arial, sans-serif; animation: ez-toast-in .28s cubic-bezier(.18,.9,.35,1.15) both;
+}
+.ez-toast[data-tone='success'] { --toast-tone: var(--c-success); }
+.ez-toast[data-tone='error'] { --toast-tone: var(--c-danger-ink); }
+.ez-toast[data-tone='warning'] { --toast-tone: var(--c-warning); }
+.ez-toast[data-leaving] { animation: ez-toast-out .18s ease-in both; pointer-events: none; }
+.ez-toast-icon { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: .6rem; color: rgb(var(--toast-tone)); background: rgb(var(--toast-tone) / .12); }
+.ez-toast-copy { flex: 1; min-width: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.ez-toast-copy strong { font-size: .85rem; font-weight: 650; display: block; padding-top: .11rem; }
+.ez-toast-copy p { font-size: .75rem; margin-top: .3rem; color: rgb(var(--ez-muted-foreground)); }
+.ez-toast-close { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .4rem; color: rgb(var(--ez-muted-foreground)); transition: background-color .15s, color .15s; }
+.ez-toast-close:hover { background: rgb(var(--ez-muted)); color: rgb(var(--ez-foreground)); }
+.ez-toast-timer { position: absolute; inset: auto 0 0; height: 2px; background: rgb(var(--toast-tone)); transform-origin: left; animation: ez-toast-countdown linear both; }
+@keyframes ez-toast-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ez-toast-out { to { opacity: 0; transform: translateX(12px) scale(.98); } }
+@keyframes ez-toast-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .ez-toast, .ez-toast[data-leaving], .ez-toast-timer { animation: none; } .ez-toast[data-leaving] { opacity: 0; } }
