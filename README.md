@@ -15,7 +15,7 @@ The project is being developed as a cybersecurity graduation diploma project at 
 - Signed update architecture and offline-aware client behavior.
 - Cloudflare Workers, D1 and Durable Objects backend, plus local development tooling.
 
-This is an early public source preview. It is not a production-ready security product. Test workstation policies in a disposable Windows VM with a separate administrator account and a recovery plan. Do not install on your main workstation without understanding the restrictions. Commercial ClubShell modules may remain in the inherited codebase; EZHUB focuses on non-billing deployments.
+This is an early public source preview of a development snapshot (Windows client 1.1.7 candidate), not the current production distribution. It is not a production-ready security product. Test workstation policies in a disposable Windows VM with a separate administrator account and a recovery plan. Do not install on your main workstation without understanding the restrictions. Commercial ClubShell modules may remain in the inherited codebase; EZHUB focuses on non-billing deployments.
 
 ## Architecture
 
