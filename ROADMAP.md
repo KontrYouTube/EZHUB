@@ -10,7 +10,7 @@ Status is intentionally separated from upstream ClubShell's historical implement
 - [x] Retain the MIT license and upstream attribution.
 - [x] Document architecture, diploma objectives, development setup and security boundaries.
 - [x] Capture reproducible client and admin screenshots using local synthetic fixtures ([successful run](https://github.com/KontrYouTube/EZHUB/actions/runs/53209491533)).
-- [ ] Publish the initial **source-only** prerelease.
+- [x] Publish the initial **source-only** prerelease ([v0.1.0-preview](https://github.com/KontrYouTube/EZHUB/releases/tag/v0.1.0-preview)).
 - [ ] Verify the web UI build and automated tests from a clean checkout.
 
 ## Phase 2 — Reproducible self-hosting and resilience
