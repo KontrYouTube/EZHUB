@@ -17,6 +17,16 @@ The project is being developed as a cybersecurity graduation diploma project at 
 
 This is an early public source preview of a development snapshot (Windows client 1.1.7 candidate), not the current production distribution. It is not a production-ready security product. Test workstation policies in a disposable Windows VM with a separate administrator account and a recovery plan. Do not install on your main workstation without understanding the restrictions. Commercial ClubShell modules may remain in the inherited codebase; EZHUB focuses on non-billing deployments.
 
+## Screenshots
+
+These 1440×900 screenshots were captured by Playwright from the actual web interfaces, with synthetic accounts, hardware and workstation data. They demonstrate the public development snapshot, not the live club or a validated Windows installation. Version numbers and connection states displayed by the mocks are illustrative.
+
+| Windows kiosk — home | Administration — overview |
+| --- | --- |
+| ![Kiosk home](docs/screenshots/client-home.png) | ![Admin overview](docs/screenshots/admin-overview.png) |
+
+[View all six screenshots and reproduction instructions](docs/screenshots/README.md).
+
 ## Architecture
 
 | Component | Location | Technology |

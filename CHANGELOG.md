@@ -8,6 +8,7 @@ Changes in this public-source distribution are documented here. The upstream Clu
 - Include kiosk web UI, administration web UI, Windows agent, backend, tests and development assets.
 - Replace production endpoints and publisher anchors with non-routable examples and sample public keys.
 - Add MIT attribution, public development guidance, contribution and security policies, and graduation-project documentation.
+- Capture six reproducible client and administration UI screenshots from isolated test fixtures.
 - Establish a roadmap for reproducible self-hosting and recovery.
 
 **Limitations:** source-only prerelease; no production credentials, signed Windows installers, or guaranteed deployment compatibility. Windows build and real-device acceptance are not yet validated. See the README for safety boundaries.

@@ -9,7 +9,7 @@ Status is intentionally separated from upstream ClubShell's historical implement
 - [x] Separate public-source snapshot from the live club's repository and deployment history.
 - [x] Retain the MIT license and upstream attribution.
 - [x] Document architecture, diploma objectives, development setup and security boundaries.
-- [ ] Capture reproducible client and admin screenshots using local synthetic fixtures.
+- [x] Capture reproducible client and admin screenshots using local synthetic fixtures ([successful run](https://github.com/KontrYouTube/EZHUB/actions/runs/53209491533)).
 - [ ] Publish the initial **source-only** prerelease.
 - [ ] Verify the web UI build and automated tests from a clean checkout.
 
