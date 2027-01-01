@@ -1,0 +1,94 @@
+# ---- .NET ----
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+*.binlog
+*.nupkg
+*.snupkg
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# ---- Node / pnpm / Vite ----
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# ---- Rust / Cargo ----
+target/
+**/*.rs.bk
+
+# ---- Tauri ----
+apps/shell/src-tauri/gen/
+apps/shell/src-tauri/target/
+
+# ---- Playwright ----
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+
+# ---- WiX ----
+*.wixpdb
+*.wixobj
+*.wixmst
+*.wixmsp
+installer/out/
+
+# ---- Environment / secrets ----
+# Central server runtime state (JWT signing key, PIN pepper, seed JSON; server/README.md). Source code must never
+# live in a folder named data/ or Data/: on Windows they are the same folder (migrations are in Db/).
+server/**/data/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.snk
+
+# ---- Logs / dumps ----
+logs/
+*.log
+*.dmp
+
+# ---- Editors / OS ----
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---- ContractsGen output markers (generated sources themselves are committed) ----
+.contractsgen.stamp
+**/.contractsgen/
+tools/MockServer/.mock-db.json
+
+# Private deployment / signing / customer data
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+*.pem.private
+*.jks
+*.keystore
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.msi
+*.exe
+*.zip
+installer/releases/
+presentation/artifacts/
