@@ -421,3 +421,126 @@ html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']:nth-child(
 html[data-lite] .ez-page[data-ez-route],
 html[data-lite] .ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile],[data-ez-motion-value]),
 html[data-lite][data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']::after { animation: none !important; }
+
+/* Glass Depth — visible theme art, typography scale and a responsive layout rhythm.
+   Existing features, route structure, data refresh and controls remain intact. */
+html[data-ezhub-theme] {
+  --ez-grid-gap: clamp(12px, 1.4vw, 24px);
+  --ez-grid-padding: clamp(16px, 2.1vw, 34px);
+  --ez-wall-opacity: .94;
+  --ez-wall-filter: saturate(.58) contrast(1.04);
+  --ez-veil-top: .06;
+  --ez-veil-bottom: .18;
+  --ez-glass-alpha: .70;
+  --ez-glass-shell-alpha: .77;
+  --ez-glass-raised-alpha: .89;
+  --ez-glass-rim: 255 255 255 / .62;
+  --ez-glass-shine: 255 255 255 / .30;
+  --ez-glow-a: 255 255 255 / .62;
+  --ez-glow-b: 184 196 218 / .28;
+  --ez-glow-c: 255 255 255 / .48;
+}
+html[data-ezhub-theme='dark'] {
+  --ez-wall-opacity: .92;
+  --ez-wall-filter: grayscale(1) brightness(1.28) contrast(1.06);
+  --ez-veil-top: .04;
+  --ez-veil-bottom: .19;
+  --ez-glass-alpha: .66;
+  --ez-glass-shell-alpha: .76;
+  --ez-glass-raised-alpha: .89;
+  --ez-glass-rim: 255 255 255 / .13;
+  --ez-glass-shine: 255 255 255 / .045;
+  --ez-glow-a: 255 255 255 / .14;
+  --ez-glow-b: 255 255 255 / .09;
+  --ez-glow-c: 255 255 255 / .10;
+}
+.ez-page[data-ez-route] {
+  padding: var(--ez-grid-padding);
+}
+.ez-page :is([data-ez-content-grid],[data-ez-owner-grid]) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ez-grid-gap);
+  align-content: start;
+}
+.ez-page :is([data-ez-content-grid],[data-ez-owner-grid]) > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.ez-page [data-ez-layout-grid] { gap: var(--ez-grid-gap); }
+@media (max-width: 767px) {
+  .ez-page :is([data-ez-content-grid],[data-ez-owner-grid]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+html[data-ezhub-theme] .ez-page { font-size: 14px; line-height: 1.5; }
+.ez-page h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.22; font-weight: 650; letter-spacing: -.025em; }
+.ez-page h2 { font-size: clamp(17px, 1.25vw, 20px); line-height: 1.35; font-weight: 600; letter-spacing: -.012em; }
+.ez-page h3 { font-size: 16px; line-height: 1.35; font-weight: 600; }
+.ez-page [data-ez-layout-grid='metrics'] h2 { font-size: 13px; line-height: 1.4; }
+.ez-page [data-ez-motion-tile] h3 { font-size: 20px; line-height: 1.2; }
+.ez-page .text-xs { font-size: 12px; line-height: 1.45; }
+.ez-page .text-sm { font-size: 14px; line-height: 1.5; }
+.ez-page .ez-page-heading .label { font-size: 14px; line-height: 1.5; }
+.ez-page [data-ez-motion-value] { font-size: clamp(26px, 2.2vw, 32px); }
+.ez-sidebar [data-sidebar='menu-button'] { font-size: 13px; line-height: 1.4; }
+.ez-sidebar [data-slot='sidebar-group-label'] { font-size: 12px; line-height: 1.4; }
+html[data-ezhub-theme] :is(.ez-page [data-slot='card'],.ez-login > [data-slot='card'],.glass-panel,.glass-kpi,.glass-side,.panel) {
+  background: linear-gradient(145deg, rgb(var(--ez-glass-shine)), transparent 52%), rgb(var(--ez-glass) / var(--ez-glass-alpha));
+  -webkit-backdrop-filter: blur(22px) saturate(108%);
+  backdrop-filter: blur(22px) saturate(108%);
+  box-shadow: inset 0 1px 0 rgb(var(--ez-glass-rim)), var(--shadow-panel);
+}
+html[data-ezhub-theme] :is(.ez-sidebar [data-slot='sidebar-inner'],.ez-toolbar) {
+  background: linear-gradient(145deg, rgb(var(--ez-glass-shine)), transparent 65%), rgb(var(--ez-glass) / var(--ez-glass-shell-alpha));
+  -webkit-backdrop-filter: blur(26px) saturate(108%);
+  backdrop-filter: blur(26px) saturate(108%);
+  box-shadow: inset 0 1px 0 rgb(var(--ez-glass-rim)), var(--shadow-panel);
+}
+html[data-ezhub-theme] :is([data-slot='sheet-content'],.sheet[role='dialog'],.ez-toast) {
+  background: linear-gradient(145deg, rgb(var(--ez-glass-shine)), transparent 60%), rgb(var(--ez-glass) / var(--ez-glass-raised-alpha));
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  box-shadow: inset 0 1px 0 rgb(var(--ez-glass-rim)), var(--shadow-float);
+}
+.ez-ambient-wallpaper {
+  inset: -4%;
+  animation: ez-wallpaper-drift 12s ease-in-out infinite;
+}
+@keyframes ez-wallpaper-drift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1.015); }
+  50% { transform: translate3d(clamp(-42px,-2.8vw,-12px),clamp(8px,1.5vh,22px),0) scale(1.07); }
+}
+.ez-ambient-glow { filter: none; }
+.ez-ambient-glow-a { background: radial-gradient(ellipse at center, rgb(var(--ez-glow-a)), transparent 72%); }
+.ez-ambient-glow-b { background: radial-gradient(ellipse at center, rgb(var(--ez-glow-b)), transparent 72%); }
+.ez-ambient-glow-c { background: radial-gradient(ellipse at center, rgb(var(--ez-glow-c)), transparent 72%); }
+@keyframes ez-light-a { 0%,100% { transform: translate3d(0,0,0); opacity: .75; } 50% { transform: translate3d(8vw,7vh,0); opacity: 1; } }
+@keyframes ez-light-b { 0%,100% { transform: translate3d(0,0,0); opacity: .9; } 50% { transform: translate3d(6vw,-8vh,0); opacity: .6; } }
+@keyframes ez-light-c { 0%,100% { transform: translate3d(0,0,0); opacity: .6; } 50% { transform: translate3d(-7vw,-9vh,0); opacity: 1; } }
+.ez-ambient::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -30%;
+  background: radial-gradient(ellipse at 76% 52%, rgb(var(--ez-glow-a)), transparent 43%);
+  animation: ez-light-sweep 16s ease-in-out infinite;
+}
+@keyframes ez-light-sweep {
+  0%, 100% { transform: translate3d(-7vw,5vh,0) scale(.96); opacity: .35; }
+  50% { transform: translate3d(6vw,-8vh,0) scale(1.08); opacity: .75; }
+}
+.ez-ambient[data-paused='true']::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ez-ambient::after { animation: none !important; }
+}
+html[data-lite] .ez-ambient::after { animation: none !important; display: none; }
+html[data-lite][data-ezhub-theme] {
+  --ez-glass-alpha: .96;
+  --ez-glass-shell-alpha: .96;
+  --ez-glass-raised-alpha: .98;
+}
+html[data-lite][data-ezhub-theme] :is(.ez-page [data-slot='card'],.ez-sidebar [data-slot='sidebar-inner'],.ez-toolbar,[data-slot='sheet-content'],.ez-login > [data-slot='card'],.ez-toast,.glass-panel,.glass-kpi,.glass-side,.panel,.sheet) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

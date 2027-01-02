@@ -206,7 +206,7 @@ function PrivateDeskContent({ theme }: { theme: ReturnType<typeof useEzHubTheme>
   const map=visibleTab==='overview'||visibleTab==='computers';
   const signOut=()=>{generation.current++;void privateAdminApi.logout().catch(()=>undefined);setToken(null);setStaff(null);window.dispatchEvent(new Event('admin:signed-out'));};
   return <PrivateConsoleFrame groups={groups} current={visibleTab} go={setTab} club={club} logo={logo} staffName={staff.name} staffRole={staff.role} theme={theme} connection={error ? "offline" : overview ? "online" : "loading"} signOut={signOut} supportChat={{count:supportChat.count,onOpen:()=>setTab('supportchat')}}>
-    <div className="flex min-h-0 min-w-0 flex-col gap-4">
+    <div data-ez-content-grid className="flex min-h-0 min-w-0 flex-col gap-4">
       {(homeCustomization===null||settingsError)&&<div role={settingsError?'alert':'status'} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent/15 bg-bg/70 p-3 text-sm text-dim">
         <span>{settingsError?'Не удалось получить настройки клуба: '+settingsError:'Получение настроек клуба и доступных разделов…'}</span>
         {settingsError&&<Button variant="secondary" size="sm" onClick={()=>void refreshBranding()}>Повторить</Button>}
@@ -222,9 +222,9 @@ function PrivateDeskContent({ theme }: { theme: ReturnType<typeof useEzHubTheme>
           <header className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-lg text-hi">Игровые компьютеры</h2><Badge variant="outline">EZ1–EZ5</Badge></header>
           <div role="group" aria-label="Фильтр" className="-ml-3 mt-3 flex flex-wrap items-center gap-1">
             {([['all','Все'],['free','Свободные'],['busy','В игре'],['locked','Заблокированы'],['maintenance','Обслуживание'],['offline','Не в сети'],['unregistered','Без регистрации']] as const).map(([id,label])=><Chip key={id} pressed={filter===id} count={seats.filter(n=>id==='all'||(assigned(n)?.status??'unregistered')===id).length} onClick={()=>setFilter(id)}>{label}</Chip>)}
-          </div>{!overview&&!error?<div role="status" aria-label="Загрузка компьютеров" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          </div>{!overview&&!error?<div role="status" aria-label="Загрузка компьютеров" data-ez-layout-grid="seats" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {seats.map(n=><Skeleton key={n} className="h-28 w-full rounded-md"/>)}
-          </div>:<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          </div>:<div data-ez-layout-grid="seats" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {seats.filter(n=>filter==='all'||(assigned(n)?.status??'unregistered')===filter).map(n=>{const p=assigned(n),isSelected=!!p&&p.id===selected,activeCall=!!p&&calls?.some(c=>c.pcId===p.id&&c.status==='open'),status=p&&!error?p.status:'offline',label=p?(error?'Нет актуальных данных':statusLabels[p.status]):'Не подключён';return <button key={n} data-ez-motion-tile type="button" disabled={!p} onClick={()=>{if(p)setSelected(p.id)}} aria-pressed={isSelected} title={'EZ'+n+' · '+label}
               className={'focus-ring hud-focus group relative flex h-28 min-w-0 flex-col justify-between rounded-md border pb-[13px] pl-3.5 pr-3 pt-3 text-left transition-[border-color,box-shadow,opacity] duration-200 '+(isSelected?'border-accent/80 shadow-sel bg-accent/10':activeCall?'border-warning/[0.45] bg-warning/10':status==='offline'?'border-dashed border-accent/[0.12] bg-bg/30':'border-accent/[0.16] hover:border-accent/[0.26] bg-bg/50')+' disabled:opacity-75'}>
               <span aria-hidden="true" className={'pointer-events-none absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full '+(activeCall?'bg-warning':status==='busy'?'bg-accent':status==='free'?'bg-success':status==='offline'?'bg-text/20':'bg-danger')}/>

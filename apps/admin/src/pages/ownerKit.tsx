@@ -20,7 +20,7 @@ export function OwnerPage({
   wide?: boolean;
 }): JSX.Element {
   return (
-    <div className={clsx('flex min-w-0 flex-col gap-5', wide ? 'max-w-[1600px]' : 'max-w-[1280px]', className)}>
+    <div data-ez-owner-grid className={clsx('flex min-w-0 flex-col gap-5', wide ? 'max-w-[1600px]' : 'max-w-[1280px]', className)}>
       {children}
     </div>
   );

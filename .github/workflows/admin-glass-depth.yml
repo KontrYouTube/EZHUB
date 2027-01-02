@@ -1,0 +1,48 @@
+name: EZHUB Admin Glass Depth verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [alfred/admin-glass-depth]
+    paths:
+      - 'apps/admin/**'
+      - '.github/workflows/admin-glass-depth.yml'
+permissions:
+  contents: read
+concurrency:
+  group: admin-glass-depth
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build locked dependencies and admin
+        run: |
+          npm install -g pnpm@9.9.0
+          pnpm install --frozen-lockfile --filter @clubshell/admin... --filter clubshell-monorepo
+          pnpm --filter @clubshell/contracts build
+          pnpm --filter @clubshell/admin build
+      - name: Admin unit and contract tests
+        run: node --test apps/admin/scripts/{desktop-exit-pin,enrollment-state,log-dates,remote-update-state,russian-only,update-archive,glass-motion-contract,admin-motion-polish,admin-depth-polish}.test.mjs
+      - name: Install isolated browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Isolated browser scenarios
+        shell: bash
+        run: |
+          export PLAYWRIGHT_MODULE="$(node -p 'require.resolve("playwright",{paths:[require.resolve("@playwright/test")]})')"
+          failures=0
+          for test in glass-motion-ui admin-motion-polish-ui club-110-ui; do
+            if node "apps/admin/scripts/${test}.test.mjs"; then
+              echo "PASS $test"
+            else
+              echo "FAIL $test"
+              failures=$((failures+1))
+            fi
+          done
+          test "$failures" -eq 0

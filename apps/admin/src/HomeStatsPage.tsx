@@ -51,10 +51,10 @@ export function HomeStatsPage({pcs=[]}:{pcs?:HallPc[]}):JSX.Element {
   return <OwnerPage wide>
     <PageHeader title="Статистика" caption="Популярность приложений и игр" actions={<div className="flex flex-wrap items-center gap-2"><select aria-label="Компьютер" className="h-10 rounded-md border border-input bg-card px-2 text-sm" value={pcId} onChange={e=>setPcId(e.target.value)}><option value="">Весь зал</option>{pcs.filter(p=>p.approved===true).sort((a,b)=>a.number-b.number).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><PeriodChips value={days} onChange={setDays}/><Button variant="secondary" onClick={()=>setReload(v=>v+1)}>Обновить</Button></div>}/>
     {error&&<Note tone="err">{error}</Note>}
-    {!data&&!error&&<Skeleton role="status" aria-label="Загрузка статистики" className="h-36 w-full"/>}
+    {!data&&!error&&<div role="status" aria-label="Загрузка статистики" className="grid gap-4"><div data-ez-layout-grid="stats-kpi" className="grid grid-cols-1 gap-3 sm:grid-cols-3">{[0,1,2].map(id=><Skeleton key={id} className="h-24 w-full rounded-xl"/>)}</div><Skeleton className="h-96 w-full rounded-xl"/></div>}
     {data&&<>
       {items.length===0&&<Note>Нет подтверждённых наблюдений. Проверьте, что Agent 1.1 подключён и есть активная игровая сессия. Короткие запуски между проверками могут не попасть в статистику.</Note>}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div data-ez-layout-grid="stats-kpi" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <KpiCard compact label="Приложения и игры" value={number.format(items.length)}/>
         <KpiCard compact label="Запуски" value={number.format(launches)}/>
         <KpiCard compact label="Суммарное время работы" value={duration(elapsed)}/>
@@ -107,7 +107,7 @@ export function HomeStatsPage({pcs=[]}:{pcs?:HallPc[]}):JSX.Element {
           </CardContent>
         </Card>
       </figure>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <div data-ez-layout-grid="stats-tables" className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         {ranking('Популярные приложения',items.filter(r=>r.kind==='app'))}
         {ranking('Популярные игры',items.filter(r=>r.kind==='game'))}
       </div>

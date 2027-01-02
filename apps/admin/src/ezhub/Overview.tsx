@@ -20,7 +20,7 @@ export function DashboardMetrics({ pcs, callCount, loading, unavailable }: {
     { name: 'Не в сети', count: registered.filter(pc => pc.status === 'offline').length, Icon: CircleOffIcon, color: 'text-muted-foreground' },
     { name: 'Открытые вызовы', count: callCount, Icon: BellIcon, color: 'text-warning' },
   ];
-  return <section aria-label="Состояние клуба" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+  return <section aria-label="Состояние клуба" data-ez-layout-grid="metrics" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
     {metrics.map(({ name, count, Icon, color }) => (
       <Card key={name} className="gap-2 rounded-xl py-4">
         <CardHeader className="flex items-center justify-between gap-2">

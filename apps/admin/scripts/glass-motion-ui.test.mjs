@@ -49,6 +49,20 @@ try{
  assert.equal(await page.locator('.ez-ambient-glow').count(),3);
  const style=await ambient.evaluate(el=>({image:getComputedStyle(el).backgroundImage,duration:getComputedStyle(el).animationDuration}));
  assert.match(style.image,/obsidian-3840x2160/);assert.equal(style.duration,'12s');
+ assert.equal(await ambient.evaluate(el=>getComputedStyle(el).opacity),'0.92');
+ const depth=await page.evaluate(()=>{
+  const layer=document.querySelector('.ez-ambient'),grid=document.querySelector('[data-ez-owner-grid]'),card=document.querySelector('[data-ez-layout-grid="stats-kpi"] [data-slot="card"]');
+  return {viewport:layer.getBoundingClientRect().width===innerWidth&&layer.getBoundingClientRect().height===innerHeight,
+   tracks:getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+   title:parseFloat(getComputedStyle(document.querySelector('.ez-page h1')).fontSize),
+   glass:getComputedStyle(card).backgroundImage,
+   blur:getComputedStyle(card).backdropFilter,
+   sweep:getComputedStyle(layer,'::after').animationName,
+   hit:getComputedStyle(layer).pointerEvents};
+ });
+ assert.equal(depth.viewport,true);assert.equal(depth.tracks,12);assert.ok(depth.title>=32);
+ assert.match(depth.glass,/linear-gradient/);assert.match(depth.blur,/blur\(22px\)/);
+ assert.equal(depth.sweep,'ez-light-sweep');assert.equal(depth.hit,'none');
  assert.match(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--ez-background').trim()),/^3 3 3$/);
  await page.locator('.recharts-line-curve').waitFor({state:'visible'});
  assert.equal(await page.locator('.recharts-bar-rectangle').count(),0);
@@ -62,15 +76,21 @@ try{
  assert.equal(await page.locator('html').getAttribute('data-ezhub-theme'),'light');
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.ez-ambient-wallpaper')).backgroundImage.includes('light-3840x2160'));
  assert.match(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--ez-background').trim()),/^242 244 246$/);
+ assert.equal(await ambient.evaluate(el=>getComputedStyle(el).opacity),'0.94');
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await ambient.evaluate(el=>getComputedStyle(el).animationName),'none');
+ assert.equal(await page.locator('.ez-ambient').evaluate(el=>getComputedStyle(el,'::after').animationName),'none');
  assert.ok(await page.locator('.recharts-line-curve').count()>0);
  await page.getByRole('button',{name:'Меню аккаунта'}).click();
  await page.getByRole('menuitem',{name:'Выйти'}).waitFor();
  await page.keyboard.press('Escape');
  assert.equal(usageRequests,before,'theme and motion do not call stats API');
  assert.ok(assetRequests.some(x=>x.includes('obsidian-3840x2160'))&&assetRequests.some(x=>x.includes('light-3840x2160')),'both exact local wallpaper files requested');
- if(process.env.CAPTURE_DIR){await page.screenshot({path:process.env.CAPTURE_DIR+'/stats-light.png'});await page.getByRole('button',{name:'Включить тёмную тему'}).click();await page.screenshot({path:process.env.CAPTURE_DIR+'/stats-dark.png'});}
+ if(process.env.CAPTURE_DIR){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:process.env.CAPTURE_DIR+'/stats-light.png'});await page.getByRole('button',{name:'Включить тёмную тему'}).click();await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:process.env.CAPTURE_DIR+'/stats-dark.png'});}
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.locator('[data-ez-owner-grid]').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);
+ await page.locator('html').evaluate(el=>el.setAttribute('data-lite',''));
+ assert.equal(await page.locator('[data-ez-layout-grid="stats-kpi"] [data-slot="card"]').first().evaluate(el=>getComputedStyle(el).backdropFilter),'none');
  await context.close();
  console.log('PASS: exact local wallpapers, themes, real chart/ranking, no extra stats requests, reduced motion and account menu');
 }finally{await browser?.close();server.close();}

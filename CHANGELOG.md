@@ -6,6 +6,7 @@ Changes in this public-source distribution are documented here. The upstream Clu
 
 - Introduce the Glass & Motion visual treatment in dark and light themes, using the existing public wallpapers.
 - Animate route entry and stagger newly mounted cards; show shimmer placeholders while computer and statistics data loads.
+- Apply a responsive 12-column/4-column grid, larger typography hierarchy, visibly animated wallpapers, and layered translucent surfaces.
 - Keep heartbeat updates on the existing nodes and honour reduced-motion preferences.
 - Add mock-browser and contract checks with synthetic data only; no production configuration or signing materials are included.
 
