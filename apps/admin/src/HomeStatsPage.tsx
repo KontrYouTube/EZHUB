@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { Line, LineChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Card, CardContent, CardHeader, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -75,14 +75,23 @@ export function HomeStatsPage({pcs=[]}:{pcs?:HallPc[]}):JSX.Element {
             {chartRows.length ? <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <div className="min-w-0">
                 <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><span className="ez-chart-dot"/>{chartLabel}</div>
-                <ChartContainer config={{value:{label:chartLabel,color:'var(--chart-2)'}}} className="h-64 w-full">
-                  <BarChart accessibilityLayer data={chartRows} margin={{top:12,right:12,left:0,bottom:8}}>
-                    <CartesianGrid vertical={false} stroke="rgb(var(--ez-border))" strokeDasharray="3 4"/>
-                    <XAxis dataKey="title" tickLine={false} axisLine={false} tickFormatter={name=>name.length>13?name.slice(0,12)+'…':name}/>
-                    <YAxis tickLine={false} axisLine={false} allowDecimals={sort==='time'} tickFormatter={value=>number.format(value)}/>
-                    <ChartTooltip isAnimationActive={!reduceMotion} content={<ChartTooltipContent formatter={(value)=>sort==='time'?duration(Math.round(Number(value)*3600000)):number.format(Number(value))}/>}/>
-                    <Bar dataKey="value" fill="var(--chart-2)" radius={[6,6,0,0]} maxBarSize={44} isAnimationActive={!reduceMotion} animationDuration={420} animationEasing="ease-out"/>
-                  </BarChart>
+                <ChartContainer config={{value:{label:chartLabel,color:'rgb(var(--c-primary))'}}} className="h-64 w-full">
+                  <LineChart accessibilityLayer data={chartRows} margin={{top:12,right:12,left:0,bottom:8}}>
+                    <CartesianGrid vertical={false} stroke="rgb(var(--ez-border))" strokeDasharray="4 4"/>
+                    <XAxis dataKey="title" tickLine={false} axisLine={false} tickMargin={10} tickFormatter={name=>name.length>13?name.slice(0,12)+'…':name}/>
+                    <YAxis tickLine={false} axisLine={false} tickMargin={4} allowDecimals={sort==='time'} tickFormatter={value=>number.format(value)}/>
+                    <ChartTooltip isAnimationActive={!reduceMotion}
+                      cursor={{stroke:'rgb(var(--ez-muted-foreground) / .65)',strokeWidth:1,strokeDasharray:'4 4'}}
+                      content={<ChartTooltipContent className="ez-chart-tooltip" formatter={(value)=><div className="flex w-full items-center gap-2">
+                        <span className="ez-chart-dot" aria-hidden="true"/>
+                        <span className="text-muted-foreground">{chartLabel}</span>
+                        <span className="ml-auto font-medium tabular-nums">{sort==='time'?duration(Math.round(Number(value)*3600000)):number.format(Number(value))}</span>
+                      </div>}/>}/>
+                    <Line dataKey="value" type="linear" stroke="rgb(var(--c-primary))" strokeWidth={1.75}
+                      dot={chartRows.length===1?{r:4,fill:'rgb(var(--c-primary))',strokeWidth:0}:false}
+                      activeDot={{r:4,fill:'rgb(var(--c-primary))',stroke:'rgb(var(--ez-background))',strokeWidth:1.5}}
+                      isAnimationActive={!reduceMotion} animationBegin={320} animationDuration={700} animationEasing="ease-out"/>
+                  </LineChart>
                 </ChartContainer>
               </div>
               <ol className="ez-chart-ranking space-y-3" aria-label="Значения на графике">

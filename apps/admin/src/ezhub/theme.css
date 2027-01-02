@@ -1,13 +1,13 @@
 /* Shadcn Dashboard semantic tokens, mapped to Tailwind 3 and the existing EZHUB controls. */
 html[data-ezhub-theme] {
-  --ez-background: 255 255 255;
-  --ez-foreground: 10 10 10;
+  --ez-background: 242 244 246;
+  --ez-foreground: 23 23 23;
   --ez-card: 255 255 255;
-  --ez-muted: 245 245 245;
-  --ez-muted-foreground: 91 91 91;
-  --ez-border: 230 230 230;
-  --ez-sidebar: 250 250 250;
-  --ez-sidebar-accent: 240 240 240;
+  --ez-muted: 233 237 241;
+  --ez-muted-foreground: 88 97 109;
+  --ez-border: 208 213 221;
+  --ez-sidebar: 255 255 255;
+  --ez-sidebar-accent: 233 237 241;
   --ez-sidebar-accent-foreground: 23 23 23;
   --ez-ring: 115 115 115;
   --c-bg: var(--ez-background);
@@ -19,7 +19,7 @@ html[data-ezhub-theme] {
   --c-dim: 82 82 82;
   --c-muted: var(--ez-muted-foreground);
   --c-artlabel: var(--ez-muted-foreground);
-  --c-primary: 23 23 23;
+  --c-primary: 17 17 17;
   --c-on-primary: 255 255 255;
   --c-accent: var(--c-primary);
   --c-accent-hi: 64 64 64;
@@ -28,41 +28,64 @@ html[data-ezhub-theme] {
   --c-danger-ink: 162 35 48;
   --c-success: 18 119 80;
   --c-warning: 152 84 12;
-  --radius: 0.625rem;
+  --radius: 0.875rem;
   --chart-1: #404040;
   --chart-2: #158069;
   --chart-3: #a3a3a3;
   --sheen: none;
-  --glass-blur: none;
-  --shadow-panel: none;
+  --glass-blur: blur(22px);
+  --shadow-panel: 0 6px 24px rgb(0 0 0 / .07);
+  --ez-glass: 255 255 255;
+  --ez-glass-alpha: .86;
+  --ez-scrim-alpha: .42;
+  --ez-wallpaper: url("./assets/light-3840x2160.png");
+  --ez-wall-opacity: .22;
+  --ez-wall-filter: saturate(.58);
+  --ez-veil-top: .08;
+  --ez-veil-bottom: .45;
+  --ez-glow-a: 196 204 216 / .19;
+  --ez-glow-b: 217 224 232 / .16;
+  --ez-glow-c: 255 255 255 / .24;
   --shadow-float: 0 16px 36px -20px rgb(25 27 44 / .25);
   --shadow-sheet: 0 18px 40px -22px rgb(25 27 44 / .34);
   color-scheme: light;
 }
 html[data-ezhub-theme='dark'] {
-  --ez-background: 10 10 10;
-  --ez-foreground: 250 250 250;
-  --ez-card: 23 23 23;
-  --ez-muted: 38 38 38;
-  --ez-muted-foreground: 171 171 171;
-  --ez-border: 46 46 46;
-  --ez-sidebar: 23 23 23;
-  --ez-sidebar-accent: 38 38 38;
-  --ez-sidebar-accent-foreground: 250 250 250;
+  --ez-background: 3 3 3;
+  --ez-foreground: 255 255 255;
+  --ez-card: 11 11 11;
+  --ez-muted: 20 20 20;
+  --ez-muted-foreground: 160 160 160;
+  --ez-border: 37 37 37;
+  --ez-sidebar: 13 13 13;
+  --ez-sidebar-accent: 20 20 20;
+  --ez-sidebar-accent-foreground: 255 255 255;
   --ez-ring: 163 163 163;
   --c-soft: 212 212 212;
   --c-dim: 190 190 190;
-  --c-primary: 245 245 245;
-  --c-on-primary: 23 23 23;
+  --c-primary: 255 255 255;
+  --c-on-primary: 5 5 5;
   --c-accent-hi: 255 255 255;
-  --c-on-accent: 23 23 23;
+  --c-on-accent: 5 5 5;
   --c-danger: 251 125 139;
   --c-danger-ink: 255 155 164;
   --c-success: 93 221 162;
   --c-warning: 247 189 108;
-  --chart-1: #fafafa;
+  --chart-1: #ffffff;
   --chart-2: #79d9c0;
   --chart-3: #a3a3a3;
+  --ez-glass: 13 13 13;
+  --ez-glass-alpha: .88;
+  --ez-scrim-alpha: .62;
+  --ez-wallpaper: url("./assets/obsidian-3840x2160.png");
+  --ez-wall-opacity: .26;
+  --ez-wall-filter: grayscale(1) brightness(.77);
+  --ez-veil-top: .18;
+  --ez-veil-bottom: .64;
+  --ez-glow-a: 255 255 255 / .047;
+  --ez-glow-b: 255 255 255 / .037;
+  --ez-glow-c: 255 255 255 / .031;
+  --shadow-panel: 0 6px 24px rgb(0 0 0 / .24);
   color-scheme: dark;
 }
 html[data-ezhub-theme] body, html[data-ezhub-theme] .font-display, html[data-ezhub-theme] .font-sans {
@@ -84,6 +107,18 @@ html[data-ezhub-theme] :is(.glass-panel, .glass-kpi, .glass-side, .panel, .panel
   box-shadow: none;
   backdrop-filter: none;
 }
+html[data-ezhub-theme] :is(.ez-page > [data-slot='card'], .ez-page [data-slot='card'], .ez-login > [data-slot='card'], .glass-panel, .glass-kpi, .glass-side, .panel, .sheet) {
+  background: rgb(var(--ez-glass) / var(--ez-glass-alpha));
+  border-color: rgb(var(--ez-border));
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-panel);
+}
+html[data-ezhub-theme] :is(.ez-page [data-slot='card'], .ez-login > [data-slot='card']) {
+  border-radius: 14px;
+  --tw-ring-color: rgb(var(--ez-border));
+}
+html[data-ezhub-theme] :is(.ez-page .glass-field, .ez-page .panel-solid) { backdrop-filter: none; }
 html[data-ezhub-theme] .edge-top::before { display: none; }
 html[data-ezhub-theme] :is(.label, .label-sm) {
   font-family: inherit;
@@ -92,11 +127,15 @@ html[data-ezhub-theme] :is(.label, .label-sm) {
 }
 html[data-ezhub-theme] .cn-button { min-height: 2rem; }
 html[data-ezhub-theme] .cn-table-row:hover { background-color: rgb(var(--ez-muted) / .55); }
-.ez-frame { background: rgb(var(--ez-background)); }
-.ez-inset { min-height: 100svh; background: rgb(var(--ez-background)); }
+.ez-frame { position: relative; isolation: isolate; background: rgb(var(--ez-background)); }
+.ez-inset { position: relative; z-index: 1; min-height: 100svh; background: transparent; box-shadow: none; }
 .ez-sidebar [data-slot='sidebar-inner'] {
   border: 1px solid rgb(var(--ez-border));
-  border-radius: .5rem;
+  border-radius: 16px;
+  background: rgb(var(--ez-glass) / var(--ez-glass-alpha));
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-panel);
 }
 .ez-sidebar [data-sidebar='menu-button'] { min-height: 2.5rem; }
 .ez-sidebar [data-sidebar='menu-button'][data-active='true'] {
@@ -129,7 +168,9 @@ html[data-ezhub-theme] .cn-table-row:hover { background-color: rgb(var(--ez-mute
   min-height: 3.75rem;
   padding: .4rem clamp(.75rem, 2vw, 1.5rem);
   border-bottom: 1px solid rgb(var(--ez-border));
-  background: rgb(var(--ez-card));
+  background: rgb(var(--ez-glass) / var(--ez-glass-alpha));
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
   color: rgb(var(--ez-foreground));
   font-size: .875rem;
 }
@@ -140,9 +181,8 @@ html[data-ezhub-theme] .cn-table-row:hover { background-color: rgb(var(--ez-mute
   min-height: 100svh;
   place-items: center;
   padding: 4rem 1.25rem;
-  background:
-    radial-gradient(ellipse at 50% 5%, rgb(var(--c-primary) / .12), transparent 57%),
-    rgb(var(--ez-background));
+  isolation: isolate;
+  background: rgb(var(--ez-background));
 }
 @media (max-width: 767px) {
   .ez-toolbar { gap: .4rem; }
@@ -172,20 +212,20 @@ html[data-ezhub-theme] .cn-badge-variant-outline:not([class*='text-']) { color: 
 
 /* Short, non-blocking motion. Never replay on polling updates. */
 @keyframes ez-page-enter {
-  from { opacity: .65; transform: translateY(6px); }
+  from { opacity: .12; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes ez-card-enter {
-  from { opacity: .8; transform: translateY(4px); }
+  from { opacity: .12; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes ez-dialog-enter {
   from { opacity: 0; transform: translateY(8px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.ez-page { animation: ez-page-enter 210ms cubic-bezier(.2,.7,.2,1) backwards; }
+.ez-page { animation: ez-page-enter 300ms cubic-bezier(0,0,.58,1) backwards; }
 .ez-page [data-slot='card'], .ez-login > [data-slot='card'] {
-  animation: ez-card-enter 220ms cubic-bezier(.2,.7,.2,1) backwards;
+  animation: ez-card-enter 380ms cubic-bezier(0,0,.58,1) backwards;
   transition: box-shadow 180ms ease, border-color 180ms ease;
 }
 .ez-page [data-slot='card']:hover { box-shadow: 0 4px 16px -8px rgb(var(--ez-foreground) / .15); }
@@ -196,10 +236,10 @@ html[data-ezhub-theme] .cn-badge-variant-outline:not([class*='text-']) { color: 
 .ez-sidebar [data-sidebar='menu-button']:hover svg { transform: translateX(2px); }
 .ez-frame .cn-button:not(:disabled):active { transform: scale(.98); }
 .ez-frame .cn-button { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
-html[data-ezhub-theme] .sheet[role='dialog'] { animation: ez-dialog-enter 200ms cubic-bezier(.2,.7,.2,1) both; }
+html[data-ezhub-theme] .sheet[role='dialog'] { animation: ez-dialog-enter 360ms cubic-bezier(0,0,.58,1) both; }
 .ez-stats-card { gap: 1.25rem; }
 .ez-metric-switch { display: flex; gap: .25rem; flex-wrap: wrap; }
-.ez-chart-dot { width: .65rem; height: .65rem; border-radius: .2rem; background: var(--chart-2); }
+.ez-chart-dot { width: .65rem; height: .65rem; border-radius: .2rem; background: rgb(var(--c-primary)); }
 .ez-chart-meter { background: var(--chart-2); transition: width 320ms cubic-bezier(.2,.7,.2,1); }
 .ez-chart-ranking { align-self: center; }
 @media (prefers-reduced-motion: reduce) {
@@ -227,9 +267,10 @@ html[data-ezhub-theme] [data-slot='dropdown-menu-content'] {
 .ez-toast {
   --toast-tone: var(--ez-muted-foreground); position: relative; display: flex; gap: .75rem; align-items: flex-start;
   isolation: isolate; overflow: hidden; padding: .9rem 1rem 1rem; pointer-events: auto;
-  background: rgb(var(--ez-card)); color: rgb(var(--ez-foreground)); border: 1px solid rgb(var(--ez-border));
+  background: rgb(var(--ez-glass) / var(--ez-glass-alpha)); color: rgb(var(--ez-foreground)); border: 1px solid rgb(var(--ez-border));
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
   border-radius: .85rem; box-shadow: 0 12px 32px -12px rgb(0 0 0 / .33);
-  font-family: Verdana, Geneva, Arial, sans-serif; animation: ez-toast-in .28s cubic-bezier(.18,.9,.35,1.15) both;
+  font-family: Verdana, Geneva, Arial, sans-serif; animation: ez-toast-in .31s cubic-bezier(0,0,.58,1) both;
 }
 .ez-toast[data-tone='success'] { --toast-tone: var(--c-success); }
 .ez-toast[data-tone='error'] { --toast-tone: var(--c-danger-ink); }
@@ -242,7 +283,141 @@ html[data-ezhub-theme] [data-slot='dropdown-menu-content'] {
 .ez-toast-close { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .4rem; color: rgb(var(--ez-muted-foreground)); transition: background-color .15s, color .15s; }
 .ez-toast-close:hover { background: rgb(var(--ez-muted)); color: rgb(var(--ez-foreground)); }
 .ez-toast-timer { position: absolute; inset: auto 0 0; height: 2px; background: rgb(var(--toast-tone)); transform-origin: left; animation: ez-toast-countdown linear both; }
-@keyframes ez-toast-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ez-toast-in { from { opacity: 0; transform: translate(24px,8px); } to { opacity: 1; transform: translate(0,0); } }
 @keyframes ez-toast-out { to { opacity: 0; transform: translateX(12px) scale(.98); } }
 @keyframes ez-toast-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .ez-toast, .ez-toast[data-leaving], .ez-toast-timer { animation: none; } .ez-toast[data-leaving] { opacity: 0; } }
+
+
+/* Glass & Motion V2. The two original theme-kit images are bundled locally and
+ * content-hashed by Vite. Decorative layers never participate in API calls. */
+.ez-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: rgb(var(--ez-background));
+}
+.ez-ambient-wallpaper {
+  position: absolute;
+  inset: -3%;
+  background-image: var(--ez-wallpaper);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--ez-wall-opacity);
+  filter: var(--ez-wall-filter);
+  transform-origin: 50% 50%;
+  animation: ez-wallpaper-drift 12s ease-in-out infinite;
+}
+.ez-ambient-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(var(--ez-background) / var(--ez-veil-top)), rgb(var(--ez-background) / var(--ez-veil-bottom)));
+}
+.ez-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(125px);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.ez-ambient-glow-a { left: 42%; top: -23%; width: 74%; height: 65%; background: rgb(var(--ez-glow-a)); animation: ez-light-a 12s ease-in-out infinite; }
+.ez-ambient-glow-b { left: -14%; top: 52%; width: 46%; height: 48%; background: rgb(var(--ez-glow-b)); animation: ez-light-b 12s ease-in-out infinite; }
+.ez-ambient-glow-c { left: 73%; top: 64%; width: 28%; height: 42%; background: rgb(var(--ez-glow-c)); animation: ez-light-c 12s ease-in-out infinite; }
+@keyframes ez-wallpaper-drift { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-14px,7px) scale(1.025); } }
+@keyframes ez-light-a { 0%,100% { transform: translate(0,0); opacity: 1; } 50% { transform: translate(30px,17px); opacity: .78; } }
+@keyframes ez-light-b { 0%,100% { transform: translate(0,0); opacity: 1; } 50% { transform: translate(-21px,-12px); opacity: .66; } }
+@keyframes ez-light-c { 0%,100% { transform: translate(0,0); opacity: 1; } 50% { transform: translate(17px,-20px); opacity: .83; } }
+.ez-ambient[data-paused='true'] :is(.ez-ambient-wallpaper,.ez-ambient-glow) { animation-play-state: paused; }
+.ez-login > :not(.ez-ambient) { z-index: 1; }
+.ez-login > [data-slot='card'] { position: relative; animation: ez-dialog-enter 360ms cubic-bezier(0,0,.58,1) backwards; }
+.ez-page-heading { flex-direction: column; align-items: flex-start; gap: .25rem; }
+.ez-page-heading .label { font-size: 14px; color: rgb(var(--ez-muted-foreground)); }
+.ez-page h1 { font-size: clamp(24px,2.1vw,30px); line-height: 1.35; font-weight: 600; }
+.ez-page [data-slot='card']:nth-child(2) { animation-delay: 24ms; }
+.ez-page [data-slot='card']:nth-child(3) { animation-delay: 48ms; }
+.ez-page [data-slot='card']:nth-child(4) { animation-delay: 72ms; }
+.ez-page [data-slot='card']:nth-child(5) { animation-delay: 96ms; }
+.ez-page [data-slot='card']:nth-child(n+6) { animation-delay: 120ms; }
+html[data-ezhub-theme] [data-slot='sheet-overlay'] { background: rgb(0 0 0 / var(--ez-scrim-alpha)); backdrop-filter: none; transition-duration: 240ms; }
+html[data-ezhub-theme] [data-slot='sheet-content'] {
+  background: rgb(var(--ez-glass) / var(--ez-glass-alpha)); color: rgb(var(--ez-foreground));
+  -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+  transition-duration: 360ms; transition-timing-function: cubic-bezier(0,0,.58,1);
+}
+html[data-ezhub-theme] [data-slot='sheet-content'][data-side='right'] { border-radius: 16px 0 0 16px; }
+html[data-ezhub-theme] [data-slot='sheet-content'][data-side='left'] { border-radius: 0 16px 16px 0; }
+html[data-ezhub-theme] .ez-chart-tooltip { background: rgb(var(--ez-card)); border-color: rgb(var(--ez-border)); }
+@media (min-width: 768px) {
+  .ez-inset { margin-top: 0; margin-bottom: 0; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-ambient :is(.ez-ambient-wallpaper,.ez-ambient-glow), .ez-login > [data-slot='card'] { animation: none !important; }
+  html[data-ezhub-theme] :is([data-slot='sheet-content'],[data-slot='sheet-overlay']) { transition-duration: 0s !important; }
+}
+html[data-lite] .ez-ambient :is(.ez-ambient-wallpaper,.ez-ambient-glow) { animation: none !important; }
+html[data-lite] .ez-ambient-glow { display: none; }
+html[data-lite][data-ezhub-theme] :is(.ez-page [data-slot='card'],.ez-sidebar [data-slot='sidebar-inner'],.ez-toolbar,[data-slot='sheet-content'],.ez-login > [data-slot='card'],.ez-toast,.glass-panel,.glass-kpi,.glass-side,.panel,.sheet) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+
+/* Motion polish: transition only on keyed route mount or actual tile insertion.
+   No exit clones, blocking overlays, timers, request loops, or animation-fill-mode: both. */
+@keyframes ez-route-arrive {
+  from { opacity: .38; transform: translate3d(0,12px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes ez-tile-arrive {
+  from { opacity: .28; transform: translate3d(0,14px,0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes ez-value-arrive {
+  from { opacity: .25; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ez-skeleton-sheen {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+.ez-page[data-ez-route] {
+  animation: ez-route-arrive 420ms cubic-bezier(.16,1,.3,1) backwards;
+}
+.ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile]) {
+  animation: ez-tile-arrive 460ms cubic-bezier(.16,1,.3,1) backwards;
+  animation-delay: 0ms;
+}
+.ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile]):nth-child(2) { animation-delay: 44ms; }
+.ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile]):nth-child(3) { animation-delay: 88ms; }
+.ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile]):nth-child(4) { animation-delay: 132ms; }
+.ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile]):nth-child(n+5) { animation-delay: 176ms; }
+.ez-page[data-ez-route] [data-ez-motion-value] {
+  display: inline-block;
+  animation: ez-value-arrive 340ms cubic-bezier(.16,1,.3,1) backwards;
+}
+html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton'] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: none;
+  background: rgb(var(--ez-muted));
+}
+html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 15%, rgb(var(--ez-foreground) / .10) 48%, transparent 80%);
+  animation: ez-skeleton-sheen 1500ms ease-in-out infinite;
+}
+html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']:nth-child(2)::after { animation-delay: 80ms; }
+html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']:nth-child(3)::after { animation-delay: 160ms; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-ezhub-theme] .ez-page[data-ez-route],
+  html[data-ezhub-theme] .ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile],[data-ez-motion-value]),
+  html[data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']::after { animation: none !important; }
+}
+html[data-lite] .ez-page[data-ez-route],
+html[data-lite] .ez-page[data-ez-route] :is([data-slot='card'],[data-ez-motion-tile],[data-ez-motion-value]),
+html[data-lite][data-ezhub-theme] :is(.ez-page,.ez-login) [data-slot='skeleton']::after { animation: none !important; }

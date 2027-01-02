@@ -3,6 +3,7 @@ import { LogoMark } from '@/icons';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ThemeButton, type EzHubTheme } from '@/ezhub/theme';
+import { AdminAmbientBackdrop } from '@/ezhub/AdminAmbientBackdrop';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { privateAdminApi, setToken, type PrivateAdminIdentity } from '@/api';
@@ -28,6 +29,7 @@ export function PrivateLogin({onDone, theme}:{onDone:(staff:PrivateAdminIdentity
     finally{setPin('');setPassword('');setBusy(false);}
   }
   return <div className="ez-login relative">
+    <AdminAmbientBackdrop />
     <div className="absolute right-4 top-4"><ThemeButton {...theme} /></div>
     <Card className="w-full max-w-sm gap-4 rounded-2xl py-6">
       <CardHeader className="gap-3 px-6">

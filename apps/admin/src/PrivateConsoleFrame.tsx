@@ -14,6 +14,7 @@ import {
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
 } from '@/components/ui/sidebar';
 import { ThemeButton, type EzHubTheme } from '@/ezhub/theme';
+import { AdminAmbientBackdrop } from '@/ezhub/AdminAmbientBackdrop';
 
 export interface PrivateSection<T extends string> { id: T; title: string; icon: ReactNode; count?: number }
 export interface PrivateGroup<T extends string> { title: string; items: PrivateSection<T>[] }
@@ -114,9 +115,10 @@ export function PrivateConsoleFrame<T extends string>(props: FrameProps<T>): JSX
   return (
     <TooltipProvider>
       <SidebarProvider
-        style={{ '--sidebar-width': '17rem', '--sidebar-width-icon': '3rem' } as CSSProperties}
+        style={{ '--sidebar-width': '16rem', '--sidebar-width-icon': '3rem' } as CSSProperties}
         className="ez-frame"
       >
+        <AdminAmbientBackdrop />
         <Navigation {...props} />
         <SidebarInset className="ez-inset min-w-0">
           <header className="ez-toolbar">
@@ -145,7 +147,7 @@ export function PrivateConsoleFrame<T extends string>(props: FrameProps<T>): JSX
               title="Установить EZHUB" onClick={() => void install.install()}><DownloadIcon/></Button>}
             <ThemeButton {...theme} />
           </header>
-          <div key={current} className="ez-page">{children}</div>
+          <div key={current} data-ez-route={current} className="ez-page">{children}</div>
         </SidebarInset>
         <CallsRinger />
       </SidebarProvider>

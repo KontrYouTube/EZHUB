@@ -2,6 +2,13 @@
 
 Changes in this public-source distribution are documented here. The upstream ClubShell history and the private club's release history are not reproduced.
 
+## Unreleased — administration interface motion
+
+- Introduce the Glass & Motion visual treatment in dark and light themes, using the existing public wallpapers.
+- Animate route entry and stagger newly mounted cards; show shimmer placeholders while computer and statistics data loads.
+- Keep heartbeat updates on the existing nodes and honour reduced-motion preferences.
+- Add mock-browser and contract checks with synthetic data only; no production configuration or signing materials are included.
+
 ## v0.1.0-preview — initial source preview
 
 - Import the EZHUB development snapshot (Windows client 1.1.7 candidate) into a repository with a separate history.

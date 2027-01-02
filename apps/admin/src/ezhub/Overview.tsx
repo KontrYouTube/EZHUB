@@ -28,7 +28,7 @@ export function DashboardMetrics({ pcs, callCount, loading, unavailable }: {
           <Icon aria-hidden="true" className={'size-4 shrink-0 ' + color} />
         </CardHeader>
         <CardContent className="text-3xl font-semibold tabular-nums tracking-tight">
-          {loading ? <Skeleton aria-label="Загрузка" className="h-8 w-12" /> : unavailable ? "—" : count}
+          {loading ? <Skeleton aria-label="Загрузка" className="h-8 w-12" /> : unavailable ? "—" : <span data-ez-motion-value>{count}</span>}
         </CardContent>
       </Card>
     ))}

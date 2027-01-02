@@ -311,7 +311,7 @@ export function PageHeader({
 }): JSX.Element {
   return (
     <header className="flex min-h-11 flex-wrap items-center justify-between gap-4">
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+      <div className="ez-page-heading flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
         <h1 className="font-display text-2xl font-medium leading-8 tracking-[-0.01em] text-hi max-md:text-xl max-md:leading-7">
           {title}
         </h1>

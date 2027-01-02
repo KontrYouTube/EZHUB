@@ -222,14 +222,16 @@ function PrivateDeskContent({ theme }: { theme: ReturnType<typeof useEzHubTheme>
           <header className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-lg text-hi">Игровые компьютеры</h2><Badge variant="outline">EZ1–EZ5</Badge></header>
           <div role="group" aria-label="Фильтр" className="-ml-3 mt-3 flex flex-wrap items-center gap-1">
             {([['all','Все'],['free','Свободные'],['busy','В игре'],['locked','Заблокированы'],['maintenance','Обслуживание'],['offline','Не в сети'],['unregistered','Без регистрации']] as const).map(([id,label])=><Chip key={id} pressed={filter===id} count={seats.filter(n=>id==='all'||(assigned(n)?.status??'unregistered')===id).length} onClick={()=>setFilter(id)}>{label}</Chip>)}
-          </div><div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {seats.filter(n=>filter==='all'||(assigned(n)?.status??'unregistered')===filter).map(n=>{const p=assigned(n),isSelected=!!p&&p.id===selected,activeCall=!!p&&calls?.some(c=>c.pcId===p.id&&c.status==='open'),status=p&&!error?p.status:'offline',label=p?(error?'Нет актуальных данных':statusLabels[p.status]):'Не подключён';return <button key={n} type="button" disabled={!p} onClick={()=>{if(p)setSelected(p.id)}} aria-pressed={isSelected} title={'EZ'+n+' · '+label}
+          </div>{!overview&&!error?<div role="status" aria-label="Загрузка компьютеров" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {seats.map(n=><Skeleton key={n} className="h-28 w-full rounded-md"/>)}
+          </div>:<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {seats.filter(n=>filter==='all'||(assigned(n)?.status??'unregistered')===filter).map(n=>{const p=assigned(n),isSelected=!!p&&p.id===selected,activeCall=!!p&&calls?.some(c=>c.pcId===p.id&&c.status==='open'),status=p&&!error?p.status:'offline',label=p?(error?'Нет актуальных данных':statusLabels[p.status]):'Не подключён';return <button key={n} data-ez-motion-tile type="button" disabled={!p} onClick={()=>{if(p)setSelected(p.id)}} aria-pressed={isSelected} title={'EZ'+n+' · '+label}
               className={'focus-ring hud-focus group relative flex h-28 min-w-0 flex-col justify-between rounded-md border pb-[13px] pl-3.5 pr-3 pt-3 text-left transition-[border-color,box-shadow,opacity] duration-200 '+(isSelected?'border-accent/80 shadow-sel bg-accent/10':activeCall?'border-warning/[0.45] bg-warning/10':status==='offline'?'border-dashed border-accent/[0.12] bg-bg/30':'border-accent/[0.16] hover:border-accent/[0.26] bg-bg/50')+' disabled:opacity-75'}>
               <span aria-hidden="true" className={'pointer-events-none absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full '+(activeCall?'bg-warning':status==='busy'?'bg-accent':status==='free'?'bg-success':status==='offline'?'bg-text/20':'bg-danger')}/>
               <span className="relative flex items-center justify-between"><h3 className="font-display text-xl font-medium leading-none tracking-[-0.01em] text-text">EZ{n}</h3>{activeCall?<BellIcon className="text-warning" size={15}/>:<MonitorIcon size={16}/>}</span>
               <span className="relative flex min-w-0 flex-col gap-1"><span className="truncate text-xs font-medium text-text">{p&&status!=='offline'?accountLabel(overview?.seats.find(s=>s.pc.id===p.id)?.user):'Нет активного аккаунта'}</span><span className="truncate label-sm">{label}</span></span>
             </button>})}
-          </div>
+          </div>}
         </Card>
       {selectedPc&&<Sheet open onOpenChange={open=>{if(!open)setSelected(null);}}>
       <SheetContent className="max-h-[100svh] w-full overflow-y-auto overscroll-contain p-4 sm:max-w-lg sm:p-6">
